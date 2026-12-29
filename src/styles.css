@@ -645,3 +645,9 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
   .museum-viewer,.primary-button:before{animation:none!important}
   .era-card:hover,.feature-card:hover,.atlas-site:hover,.museum-object:hover{transform:none}
 }
+
+/* Local image recovery: never leave a blank historical card or modal. */
+.era-card-image.image-has-fallback{background:#17231d}
+.era-card-image img.image-fallback{object-fit:cover;filter:none;opacity:1;animation:none}
+.era-modal-figure.image-has-fallback{background:#17231d;min-height:0;display:block}
+.era-modal-figure img.image-fallback{max-height:390px;object-fit:cover;filter:none}
