@@ -114,6 +114,14 @@ function App() {
               <div className="museum-object-copy"><span>آشور · نمرود</span><h3>اللاماسو الآشوري</h3><p>مسح ثلاثي الأبعاد لتمثال حارس مجنّح من مجموعة المتحف البريطاني؛ نموذج رقمي لقطعة متحفية.</p><small>النموذج: THE ATTIC · CC BY 4.0</small><a href="https://sketchfab.com/3d-models/lamassu-british-museum-optimised-cc-by-40-d3672ddd0d904e8eac1ed7468a37e212" target="_blank" rel="noreferrer">المصدر والترخيص ↗</a></div>
             </article>
           </div>
+            <article className="museum-object" data-reveal>
+              <div className="museum-viewer"><iframe title="لوحة الإلهة عشتار ثلاثية الأبعاد" src="https://sketchfab.com/models/0c824787e7ac41b2a2f6b2c8ca0d8c19/embed?autostart=0&ui_theme=dark&ui_infos=0" allow="autoplay; fullscreen; xr-spatial-tracking" allowFullScreen loading="lazy"/></div>
+              <div className="museum-object-copy"><span>بلاد بابل · الألف الأول ق.م</span><h3>لوحة عشتار على الأسد</h3><p>لوحة خزفية مصبوبة تُظهر الإلهة عشتار واقفة على أسد، وتحمل قوساً وجعبة؛ ممسوحة ضوئياً ضمن مجموعة متحف هارفارد للشرق الأدنى القديم.</p><small>المصدر: Harvard Museum of the Ancient Near East · CC BY</small><a href="https://sketchfab.com/3d-models/ishtar-plaque-0c824787e7ac41b2a2f6b2c8ca0d8c19" target="_blank" rel="noreferrer">المصدر والترخيص ↗</a></div>
+            </article>
+            <article className="museum-object" data-reveal>
+              <div className="museum-viewer"><iframe title="نقش الأسد البابلي ثلاثي الأبعاد" src="https://sketchfab.com/models/ac944cdfe777450e9b1e62a7f6ab6e1e/embed?autostart=0&ui_theme=dark&ui_infos=0" allow="autoplay; fullscreen; xr-spatial-tracking" allowFullScreen loading="lazy"/></div>
+              <div className="museum-object-copy"><span>بابل · 604–562 ق.م</span><h3>أسد طريق الموكب</h3><p>مسح ثلاثي الأبعاد للوحة أسد متحرك من زخارف طريق الموكب المرتبط ببوابة عشتار، محفوظة في متحف بيرغامون.</p><small>النموذج: danielpett · CC BY</small><a href="https://sketchfab.com/3d-models/striding-lion-ishtar-gate-ac944cdfe777450e9b1e62a7f6ab6e1e" target="_blank" rel="noreferrer">المصدر والترخيص ↗</a></div>
+            </article>
           <p className="museum-note">اسحب داخل نافذة المجسّم للتدوير، واستخدم التكبير لاستكشاف التفاصيل. قد يحتاج العرض إلى اتصال إنترنت لتحميل النموذج من Sketchfab.</p>
         </section>
 
