@@ -32,7 +32,6 @@ const siteFacts: Record<string, { date: string; significance: string; remains: s
   }
 
 function App() {
-  const [progress, setProgress] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [searchOpen, setSearchOpen] = useState(false)
@@ -40,18 +39,24 @@ function App() {
   const [selectedSite, setSelectedSite] = useState<{ name: string; region: string; eraId: string; note: string; x: number; y: number } | null>(null)
 
   useEffect(() => {
+    let frame = 0
     const update = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight
-      setProgress(max > 0 ? Math.min(100, Math.round((window.scrollY / max) * 100)) : 0)
+      if (frame) return
+      frame = window.requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight
+        const value = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0
+        const bar = document.querySelector<HTMLElement>('.progress-track span')
+        if (bar) bar.style.width = value + '%'
+        frame = 0
+      })
     }
     update()
     window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
-
-
-  return () => {
+    window.addEventListener('resize', update, { passive: true })
+    return () => {
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
+      if (frame) window.cancelAnimationFrame(frame)
     }
   }, [])
 
@@ -155,7 +160,7 @@ function App() {
 
   return (
     <>
-      <div className="progress-track" aria-label="تقدم التصفح"><span style={{ width: `${progress}%` }} /></div>
+      <div className="progress-track" aria-label="تقدم التصفح"><span style={{ width: 0 }} /></div>
       {menuOpen && <button className="menu-backdrop" aria-label="إغلاق القائمة" onClick={() => setMenuOpen(false)} />}
       <header className="topbar">
         <a className="brand" href="#home" aria-label="ذاكرة الحضارة">
