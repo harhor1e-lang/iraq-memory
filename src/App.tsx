@@ -47,6 +47,8 @@ function App() {
         const value = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0
         const bar = document.querySelector<HTMLElement>('.progress-track span')
         if (bar) bar.style.width = value + '%'
+        const label = document.querySelector<HTMLElement>('.progress-value')
+        if (label) label.textContent = String(Math.round(value))
         frame = 0
       })
     }
@@ -300,7 +302,7 @@ function App() {
           <button className="era-modal-action" onClick={() => setSelectedEra(null)}>العودة إلى العصور <ArrowLeft size={16}/></button>
         </section>
       </div>}
-      <div className="progress-label" aria-live="off">{progress}% <span>من الرحلة</span></div>
+      <div className="progress-label" aria-live="off"><b className="progress-value">0</b>% <span>من الرحلة</span></div>
     </>
   )
 }
