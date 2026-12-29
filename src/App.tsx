@@ -209,6 +209,11 @@ function App() {
             <div><span className="era-detail-label">مواقع مرتبطة</span><div className="era-place-list">{(eraDetails[selectedEra.id]?.places ?? []).map(item => <span key={item}>{item}</span>)}</div></div>
           </div>
           <div className="era-modal-note"><b>الإرث:</b> {eraDetails[selectedEra.id]?.legacy}</div>
+          <div className="era-modal-navigation" aria-label="التنقل بين العصور">
+            <button type="button" disabled={eras.findIndex(era => era.id === selectedEra.id) === 0} onClick={() => setSelectedEra(eras[eras.findIndex(era => era.id === selectedEra.id) - 1])}><ArrowLeft size={16}/><span>العصر السابق</span></button>
+            <span>{String(eras.findIndex(era => era.id === selectedEra.id) + 1).padStart(2, '0')} / {String(eras.length).padStart(2, '0')}</span>
+            <button type="button" disabled={eras.findIndex(era => era.id === selectedEra.id) === eras.length - 1} onClick={() => setSelectedEra(eras[eras.findIndex(era => era.id === selectedEra.id) + 1])}><span>العصر التالي</span><ArrowLeft size={16}/></button>
+          </div>
           <button className="era-modal-action" onClick={() => setSelectedEra(null)}>العودة إلى العصور <ArrowLeft size={16}/></button>
         </section>
       </div>}
