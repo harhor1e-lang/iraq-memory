@@ -8,7 +8,7 @@ function App() {
   const [query, setQuery] = useState('')
   const [searchOpen, setSearchOpen] = useState(false)
   const [selectedEra, setSelectedEra] = useState<Era | null>(null)
-  const [selectedSite, setSelectedSite] = useState<(typeof atlasSites)[number] | null>(null)
+  const [selectedSite, setSelectedSite] = useState<{ name: string; region: string; eraId: string; note: string; x: number; y: number } | null>(null)
 
   useEffect(() => {
     const update = () => {
