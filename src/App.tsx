@@ -249,13 +249,13 @@ function App() {
           <h2 id="era-modal-title">{selectedEra.title}</h2>
           <h3>{selectedEra.subtitle}</h3>
           <p className="era-modal-description">{eraDetails[selectedEra.id]?.lead ?? selectedEra.description}</p>
-          {eraDetails[selectedEra.id]?.chapters?.length ? <section className="era-chapters" aria-label="تفاصيل تاريخية موسعة"><div className="era-chapters-heading"><span>من صفحات التاريخ</span><b>تفاصيل من داخل الحقبة</b></div><div className="era-chapters-grid">{eraDetails[selectedEra.id].chapters?.map((chapter, index) => <article className="era-chapter" key={chapter.title}><span className="era-chapter-number">{String(index + 1).padStart(2, '0')}</span><div><h4>{chapter.title}</h4><p>{chapter.body}</p></div></article>)}</div></section> : null}
+          {eraDetails[selectedEra.id]?.chapters?.length ? <section className="era-chapters" aria-label="تفاصيل تاريخية موسعة"><div className="era-chapters-heading"><span>من صفحات التاريخ</span><b>تفاصيل من داخل الحقبة</b></div><div className="era-chapters-grid">{eraDetails[selectedEra.id].chapters?.map((chapter, index) => <article className="era-chapter" key={chapter[0]}><span className="era-chapter-number">{String(index + 1).padStart(2, '0')}</span><div><h4>{chapter[0]}</h4><p>{chapter[1]}</p></div></article>)}</div></section> : null}
           <div className="era-detail-grid">
             <div><span className="era-detail-label">محطات بارزة</span><ul>{(eraDetails[selectedEra.id]?.highlights ?? []).map(item => <li key={item}>{item}</li>)}</ul></div>
             <div><span className="era-detail-label">مواقع مرتبطة</span><div className="era-place-list">{(eraDetails[selectedEra.id]?.places ?? []).map(item => <span key={item}>{item}</span>)}</div></div>
           </div>
           <div className="era-modal-note"><b>الإرث:</b> {eraDetails[selectedEra.id]?.legacy}</div>
-          {eraDetails[selectedEra.id]?.sources?.length ? <div className="era-sources"><b>مراجع للاستزادة والتحقق</b><div>{eraDetails[selectedEra.id].sources?.map(source => <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.title} ↗</a>)}</div></div> : null}
+          {eraDetails[selectedEra.id]?.sources?.length ? <div className="era-sources"><b>مراجع للاستزادة والتحقق</b><div>{eraDetails[selectedEra.id].sources?.map(source => <a key={source[1]} href={source[1]} target="_blank" rel="noreferrer">{source[0]} ↗</a>)}</div></div> : null}
           <div className="era-modal-navigation" aria-label="التنقل بين العصور">
             <button type="button" disabled={eras.findIndex(era => era.id === selectedEra.id) === 0} onClick={() => setSelectedEra(eras[eras.findIndex(era => era.id === selectedEra.id) - 1])}><ArrowLeft size={16}/><span>العصر السابق</span></button>
             <span>{String(eras.findIndex(era => era.id === selectedEra.id) + 1).padStart(2, '0')} / {String(eras.length).padStart(2, '0')}</span>
