@@ -502,3 +502,30 @@ main,.topbar,.footer{position:relative;z-index:1}
 .atlas-map-pin:hover,.atlas-map-pin:focus-visible{z-index:8;transform:translate(-50%,-50%) scale(1.12);border-color:#f0d39a;box-shadow:0 0 22px rgba(118,210,199,.4);outline:none}
 @media(max-width:700px){.atlas-map-pin{padding:3px 5px 3px 3px;font-size:8px}.atlas-map-pin b{font-size:8px}.atlas-map-pin>span{width:6px;height:6px;flex-basis:6px}}
 @media(prefers-reduced-motion:reduce){.atlas-map-pin{transition:none}}
+
+/* Individual archaeological site profiles opened from the atlas. */
+.site-modal-backdrop{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:18px;background:rgba(4,9,7,.82);backdrop-filter:blur(12px);animation:site-fade .22s ease}
+.site-modal{position:relative;display:grid;grid-template-columns:minmax(210px,.78fr) minmax(0,1.22fr);width:min(900px,100%);max-height:min(88vh,820px);overflow:auto;border:1px solid rgba(204,177,122,.3);border-radius:24px;background:linear-gradient(145deg,#1b261e,#101712 68%);box-shadow:0 30px 100px rgba(0,0,0,.55);color:#eee6d5;direction:rtl}
+.site-modal-close{position:absolute;z-index:3;top:14px;left:14px;width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(224,201,158,.35);border-radius:50%;background:rgba(8,16,12,.7);color:#ead9b7}
+.site-modal-art{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:28px 18px;background:radial-gradient(ellipse at 50% 45%,rgba(82,151,139,.2),transparent 48%),linear-gradient(155deg,#26352a,#111a14);border-left:1px solid rgba(204,177,122,.18);overflow:hidden}
+.site-modal-art:before,.site-modal-art:after{content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(207,180,126,.13);border-radius:50%;animation:site-orbit 28s linear infinite}
+.site-modal-art:after{width:205px;height:205px;animation-direction:reverse}
+.site-modal-art>span{z-index:1;color:#c9b17f;font:9px "Playfair Display",serif;letter-spacing:2px;text-align:center}
+.site-modal-art>small{z-index:1;color:#b6c0ae;font-size:11px}
+.site-modal-orbit{position:relative;z-index:1;width:170px;height:170px;display:grid;place-items:center;border:1px solid rgba(210,184,132,.3);border-radius:50%;background:radial-gradient(circle,rgba(199,166,106,.16),rgba(24,43,34,.2) 65%,transparent 66%);box-shadow:0 0 50px rgba(87,177,165,.12),inset 0 0 35px rgba(199,166,106,.08)}
+.site-modal-orbit i{position:absolute;inset:13px;border:1px dashed rgba(117,194,183,.3);border-radius:50%;transform:rotate(35deg) scaleX(.55)}
+.site-modal-orbit i:nth-child(2){transform:rotate(95deg) scaleX(.55)}.site-modal-orbit i:nth-child(3){transform:rotate(155deg) scaleX(.55)}
+.site-modal-orbit b{color:#dfc895;font-size:55px;font-weight:400;text-shadow:0 0 28px rgba(217,190,135,.35)}
+.site-modal-content{padding:34px 32px 28px;overflow:auto}
+.site-modal-kicker{color:#75c0b8;font-size:10px}
+.site-modal-content h2{margin:9px 0 8px;color:#f0e3c8;font-size:clamp(28px,4vw,42px);font-weight:500}
+.site-modal-note,.site-modal-content>p{color:#b8c1b3;font-size:13px;line-height:2}
+.site-modal-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0;padding:14px 0;border-top:1px solid rgba(204,177,122,.2);border-bottom:1px solid rgba(204,177,122,.2)}
+.site-modal-facts div{display:flex;flex-direction:column;gap:7px;min-width:0}.site-modal-facts span{color:#8f9c8f;font-size:9px}.site-modal-facts b{color:#e4d2ad;font-size:11px;line-height:1.7}
+.site-modal-content h3{margin:18px 0 7px;color:#d8bf8b;font-size:14px;font-weight:600}
+.site-modal-content ul{margin:6px 0;padding-right:19px;color:#b9c3b5;font-size:12px;line-height:2}
+.site-modal-caveat{margin-top:18px;padding:10px 12px;border-right:2px solid #6bb6ae;background:rgba(103,177,168,.07);font-size:10px!important}
+.site-modal-actions{display:flex;gap:9px;margin-top:20px}.site-modal-actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 14px;border:1px solid rgba(205,177,122,.35);border-radius:12px;background:rgba(199,166,106,.1);color:#ead9b7;font:inherit;font-size:11px}.site-modal-actions button:first-child{background:linear-gradient(110deg,rgba(99,161,148,.25),rgba(199,166,106,.15));border-color:rgba(117,194,183,.5)}
+@keyframes site-fade{from{opacity:0}to{opacity:1}}@keyframes site-orbit{to{transform:rotate(360deg)}}
+@media(max-width:650px){.site-modal{display:block;max-height:90vh;border-radius:20px}.site-modal-art{min-height:185px;gap:10px;padding:16px}.site-modal-art>span{font-size:8px}.site-modal-orbit{width:105px;height:105px}.site-modal-orbit b{font-size:35px}.site-modal-content{padding:22px 19px}.site-modal-facts{gap:5px}.site-modal-facts div{gap:5px}.site-modal-facts b{font-size:10px}.site-modal-actions{flex-wrap:wrap}.site-modal-actions button{flex:1}}
+@media(prefers-reduced-motion:reduce){.site-modal-backdrop,.site-modal-art:before,.site-modal-art:after{animation:none}}
