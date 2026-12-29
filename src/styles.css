@@ -554,3 +554,94 @@ main,.topbar,.footer{position:relative;z-index:1}
 .site-modal-sources h3{margin:0 0 9px;color:#e4d3ad;font-size:12px}
 .site-modal-sources a{display:inline-flex;margin:0 7px 7px 0;padding:7px 10px;border:1px solid rgba(118,194,183,.24);border-radius:9px;color:#a9d7cf;text-decoration:none;font-size:10px;line-height:1.7}
 .site-modal-sources a:hover{border-color:rgba(118,194,183,.6);background:rgba(118,194,183,.1)}
+
+
+/* === Unified motion system: cinematic detail without scroll jank === */
+:root{
+  --motion-fast:160ms;
+  --motion-ui:240ms;
+  --motion-smooth:cubic-bezier(.2,.72,.25,1);
+}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{overflow-x:clip}
+button,a,[role="button"]{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
+  outline:2px solid rgba(220,190,132,.9);
+  outline-offset:4px;
+}
+.progress-track span{will-change:width;transition:none}
+.topbar,.nav,.icon-button,.primary-button,.text-button,.feature-card,.atlas-site,
+.era-card,.museum-object,.search-results button,.site-modal-actions button,
+.era-modal-navigation button,.museum-hall-nav a,.era-sources a,.site-modal-sources a{
+  transition:
+    transform var(--motion-ui) var(--motion-smooth),
+    opacity var(--motion-ui) ease,
+    border-color var(--motion-ui) ease,
+    background-color var(--motion-ui) ease,
+    box-shadow var(--motion-ui) ease,
+    color var(--motion-ui) ease;
+}
+.nav button{position:relative;padding:10px 2px}
+.nav button:after{content:"";position:absolute;inset:auto 0 2px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transform-origin:center;transition:transform .28s var(--motion-smooth)}
+.nav button:hover:after,.nav button:focus-visible:after{transform:scaleX(1)}
+.icon-button{border:1px solid transparent;border-radius:50%}
+.icon-button:hover{color:#f0d49b;border-color:rgba(199,166,106,.3);background:rgba(199,166,106,.08);transform:translateY(-2px)}
+.primary-button{position:relative;overflow:hidden;box-shadow:0 8px 24px rgba(199,166,106,.12)}
+.primary-button:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.24) 48%,transparent 70%);transform:translateX(-120%);transition:transform .65s var(--motion-smooth)}
+.primary-button:hover:before{transform:translateX(120%)}
+.primary-button:active,.site-modal-actions button:active,.search-results button:active{transform:scale(.98)}
+.text-button:hover{transform:translateX(-3px)}
+[data-reveal]{opacity:0;transform:translate3d(0,18px,0);transition:opacity .55s ease,transform .65s var(--motion-smooth);transition-delay:var(--reveal-delay,0ms);will-change:opacity,transform}
+[data-reveal].is-visible{opacity:1;transform:translate3d(0,0,0);will-change:auto}
+.feature-card:nth-child(2n),.atlas-site:nth-child(3n),.museum-object:nth-child(2n){--reveal-delay:65ms}
+.feature-card:nth-child(3n),.atlas-site:nth-child(3n + 1){--reveal-delay:110ms}
+.era-card{position:relative;isolation:isolate}
+.era-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(114,190,180,.09),transparent 52%,rgba(211,177,112,.08));opacity:0;transition:opacity .3s ease}
+.era-card:hover:after{opacity:1}
+.era-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--era-a,#c7a66a) 55%,transparent);box-shadow:0 16px 34px rgba(0,0,0,.24)}
+.feature-card{transform:translateY(0);transform-style:preserve-3d}
+.feature-card:hover{transform:translateY(-6px);border-color:rgba(117,194,183,.42);box-shadow:0 18px 36px rgba(0,0,0,.22)}
+.atlas-site:hover,.museum-object:hover{transform:translateY(-4px)}
+.search-panel{transform-origin:top center;animation:panel-enter .28s var(--motion-smooth) both}
+.search-results button{position:relative;overflow:hidden}
+.search-results button:hover{transform:translateX(-3px);border-color:rgba(117,194,183,.42);background:#202a22}
+.search-results button svg{transition:transform .2s ease}
+.search-results button:hover svg{transform:translateX(-4px)}
+.era-modal-backdrop,.site-modal-backdrop{overscroll-behavior:contain}
+.era-modal,.site-modal{transform-origin:center;will-change:transform,opacity}
+.era-modal-close,.site-modal-close{transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.era-modal-close:hover,.site-modal-close:hover{transform:rotate(90deg);background:rgba(199,166,106,.16);border-color:rgba(220,190,132,.65)}
+.era-modal-figure img{transition:transform .7s var(--motion-smooth),filter .5s ease}
+.era-modal-figure:hover img{transform:scale(1.018);filter:saturate(1.08)}
+.era-chapter{transition:transform .24s ease,border-color .24s ease,background .24s ease}
+.era-chapter:hover{transform:translateY(-2px);border-color:rgba(117,194,183,.34);background:rgba(5,18,18,.4)}
+.museum-viewer{background-size:200% 200%;animation:viewer-ambience 12s ease-in-out infinite alternate}
+.museum-object-copy a{transition:color .2s ease,border-color .2s ease}
+.museum-object-copy a:hover{color:#f1d49a;border-color:#f1d49a}
+.museum-hall-nav a{position:relative}
+.museum-hall-nav a:hover{transform:translateY(-2px);border-color:rgba(117,194,183,.5);color:#e9d4a6}
+.site-modal-content,.era-modal{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(199,166,106,.42) rgba(255,255,255,.04)}
+.site-modal-content::-webkit-scrollbar,.era-modal::-webkit-scrollbar{width:6px}
+.site-modal-content::-webkit-scrollbar-thumb,.era-modal::-webkit-scrollbar-thumb{background:rgba(199,166,106,.4);border-radius:10px}
+@keyframes panel-enter{from{opacity:0;transform:translateY(-9px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes viewer-ambience{from{background-position:0% 45%}to{background-position:100% 55%}}
+@media(max-width:800px){
+  [data-reveal]{transform:translate3d(0,12px,0);transition-duration:.42s}
+  .search-panel{top:71px;padding:16px 18px}
+  .search-results{grid-template-columns:1fr;max-height:48svh;overflow:auto}
+  .menu-backdrop{backdrop-filter:none}
+  .site-modal-backdrop,.era-modal-backdrop{padding:10px}
+  .site-modal,.era-modal{box-shadow:0 18px 55px rgba(0,0,0,.42)}
+}
+@media(max-width:600px){
+  html{scroll-padding-top:72px}
+  .era-card:hover,.feature-card:hover,.atlas-site:hover,.museum-object:hover{transform:none}
+  .era-card:active,.feature-card:active,.atlas-site:active,.museum-object:active{transform:scale(.992)}
+  .site-modal-content{overscroll-behavior:contain}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  [data-reveal]{opacity:1;transform:none;transition:none;will-change:auto}
+  .museum-viewer,.primary-button:before{animation:none!important}
+  .era-card:hover,.feature-card:hover,.atlas-site:hover,.museum-object:hover{transform:none}
+}
