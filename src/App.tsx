@@ -88,6 +88,17 @@ function App() {
     })
   }, [query])
 
+  const filteredCityNames = useMemo(() => {
+    const normalize = (value: string) => value
+      .toLocaleLowerCase('ar')
+      .replace(/[\\u064B-\\u065F\\u0670\\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .trim()
+    const needle = normalize(query)
+    if (!needle) return []
+    return Object.keys(siteFacts).filter(name => normalize(name).includes(needle)).slice(0, 12)
+  }, [query])
+
   useEffect(() => {
     if (!menuOpen) return
     const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setMenuOpen(false) }
@@ -166,7 +177,7 @@ function App() {
 
       {searchOpen && <div className="search-panel">
         <div className="search-inner"><Search size={20}/><input autoFocus value={query} onChange={e => setQuery(e.target.value)} placeholder="ابحث عن حضارة أو مدينة أو حقبة..." /><button onClick={() => { setSearchOpen(false); setQuery('') }}><X/></button></div>
-        {query.trim() && <div className="search-results" aria-live="polite"><p className="search-count">{filteredEras.length ? `عُثر على ${filteredEras.length} نتيجة في الذاكرة التاريخية` : 'لا توجد نتائج مطابقة. جرّب اسم مدينة أو حقبة أو أثر.'}</p>{filteredEras.map(era => <button key={era.id} onClick={() => { setSelectedEra(era); setSearchOpen(false); goTo('timeline') }}><span>{era.period}</span><b>{era.title}</b><small>{era.category}</small><ArrowLeft size={15}/></button>)}</div>}
+        {query.trim() && <div className="search-results" aria-live="polite"><p className="search-count">{filteredEras.length || filteredCityNames.length ? `عُثر على ${filteredEras.length + filteredCityNames.length} نتيجة بين العصور والمدن` : 'لا توجد نتائج مطابقة. جرّب اسم مدينة أو حقبة أو أثر.'}</p>{filteredEras.map(era => <button key={era.id} onClick={() => { setSelectedEra(era); setSearchOpen(false); goTo('timeline') }}><span>{era.period}</span><b>{era.title}</b><small>{era.category}</small><ArrowLeft size={15}/></button>)}{filteredCityNames.map(name => <button key={name} onClick={() => { const site = atlasSites.find(item => item.name === name); if (site) setSelectedSite(site); setSearchOpen(false) }}><span>ملف مدينة أو موقع تاريخي</span><b>{name}</b><small>أطلس المدن العراقية</small><ArrowLeft size={15}/></button>)}</div>}
       </div>}
 
       <main id="home">
