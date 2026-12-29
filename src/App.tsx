@@ -56,6 +56,7 @@ function App() {
         <nav className={menuOpen ? 'nav open' : 'nav'}>
           <button onClick={() => goTo('journey')}>الرحلة</button>
           <button onClick={() => goTo('timeline')}>التاريخ</button>
+          <button onClick={() => goTo('museum')}>المتحف 3D</button>
           <button onClick={() => goTo('archive')}>الأرشيف</button>
           <button onClick={() => goTo('about')}>عن المشروع</button>
         </nav>
@@ -74,6 +75,7 @@ function App() {
       <main id="home">
         <section className="hero">
           <div className="hero-grid" />
+          <div className="hero-identity"><img src="/iraq-memory/iraq-mark.svg" alt="شعار ذاكرة الحضارة"/><span>IRAQ · MEMORY OF CIVILIZATION</span><i/><small>من أرض الرافدين إلى ذاكرة العالم</small></div>
           <div className="hero-orb orb-one" /><div className="hero-orb orb-two" />
           <div className="river-art" aria-hidden="true"><svg viewBox="0 0 1000 540" preserveAspectRatio="xMidYMid slice"><path d="M-30 390 C150 280 190 470 350 350 S560 210 650 320 S820 470 1030 240" /><path d="M-40 450 C120 350 220 510 380 400 S580 270 700 370 S850 500 1040 320" /><path d="M-20 330 C130 240 250 390 390 290 S600 170 720 270 S900 370 1030 190" /></svg></div>
           <div className="hero-content">
@@ -81,7 +83,7 @@ function App() {
             <p className="hero-kicker">من ضفاف النهرين بدأت الحكاية</p>
             <h1>هنا كُتبت<br/><em>ذاكرة الحضارة</em></h1>
             <p className="hero-description">من أقدم آثار الإنسان إلى العراق اليوم.</p>
-            <div className="hero-actions"><button className="primary-button" onClick={() => goTo('journey')}>ابدأ الرحلة <ArrowLeft size={17}/></button><button className="text-button" onClick={() => goTo('timeline')}>استكشف الخط الزمني <ArrowDown size={16}/></button></div>
+            <div className="hero-actions"><button className="primary-button" onClick={() => goTo('journey')}>ابدأ الرحلة <ArrowLeft size={17}/></button><button className="text-button" onClick={() => goTo('museum')}>شاهد الآثار ثلاثية الأبعاد <ArrowLeft size={16}/></button><button className="text-button" onClick={() => goTo('timeline')}>استكشف الخط الزمني <ArrowDown size={16}/></button></div>
           </div>
           <div className="hero-meta"><span>دجلة</span><i/><span>الفرات</span><i/><span>بلاد الرافدين</span></div>
           <div className="hero-side-note">IRAQ · A CIVILIZATION ARCHIVE</div>
@@ -92,6 +94,28 @@ function App() {
           <div className="section-index" data-reveal><span>01 / البداية</span><i/></div>
           <div className="intro-copy" data-reveal><p className="overline">أرض بين نهرين</p><h2>ليست حكاية زمنٍ واحد،<br/><em>بل ذاكرة آلاف السنين.</em></h2></div>
           
+        </section>
+
+        <section className="museum-section section-wrap" id="museum">
+          <div className="section-heading museum-heading" data-reveal>
+            <div><p className="overline">02 / المتحف ثلاثي الأبعاد</p><h2>آثارٌ من <em>أرض الرافدين</em></h2><p className="museum-intro">اقترب من الشواهد الأثرية، ودوّر المجسّم واسحب لتفحّص تفاصيله من زوايا مختلفة.</p></div>
+            <span className="museum-stamp">3D<br/>ARCHIVE</span>
+          </div>
+          <div className="museum-grid">
+            <article className="museum-object" data-reveal>
+              <div className="museum-viewer"><iframe title="مجسّم بوابة عشتار ثلاثي الأبعاد" src="https://sketchfab.com/models/cedaba88f4974431a27f3b30ad34f655/embed?autostart=0&ui_theme=dark&ui_infos=0" allow="autoplay; fullscreen; xr-spatial-tracking" allowFullScreen loading="lazy"/></div>
+              <div className="museum-object-copy"><span>بابل · القرن السادس ق.م</span><h3>بوابة عشتار</h3><p>نموذج ثلاثي الأبعاد مستلهم من بوابة بابل المعروضة في متحف بيرغامون؛ ليس تصويراً أثرياً للموقع الأصلي.</p><small>النموذج: n-malmberg · CC BY</small><a href="https://sketchfab.com/3d-models/ishtar-gate-babylon-cedaba88f4974431a27f3b30ad34f655" target="_blank" rel="noreferrer">المصدر والترخيص ↗</a></div>
+            </article>
+            <article className="museum-object" data-reveal>
+              <div className="museum-viewer"><iframe title="مجسّم زقورة أور ثلاثي الأبعاد" src="https://sketchfab.com/models/01a917691d344f3d801f67151de6b2f0/embed?autostart=0&ui_theme=dark&ui_infos=0" allow="autoplay; fullscreen; xr-spatial-tracking" allowFullScreen loading="lazy"/></div>
+              <div className="museum-object-copy"><span>أور · الألف الثالث ق.م</span><h3>زقورة أور</h3><p>مسح فوتوغرامتري للزقورة، أُنشئ من صور جوية التقطها فريق مشروع تنقيب لكش سنة 2021.</p><small>النموذج: Paul Zimmerman · CC BY-NC</small><a href="https://sketchfab.com/3d-models/ziggurat-of-ur-01a917691d344f3d801f67151de6b2f0" target="_blank" rel="noreferrer">المصدر والترخيص ↗</a></div>
+            </article>
+            <article className="museum-object" data-reveal>
+              <div className="museum-viewer"><iframe title="مجسّم لاماسو آشوري ثلاثي الأبعاد" src="https://sketchfab.com/models/d3672ddd0d904e8eac1ed7468a37e212/embed?autostart=0&ui_theme=dark&ui_infos=0" allow="autoplay; fullscreen; xr-spatial-tracking" allowFullScreen loading="lazy"/></div>
+              <div className="museum-object-copy"><span>آشور · نمرود</span><h3>اللاماسو الآشوري</h3><p>مسح ثلاثي الأبعاد لتمثال حارس مجنّح من مجموعة المتحف البريطاني؛ نموذج رقمي لقطعة متحفية.</p><small>النموذج: THE ATTIC · CC BY 4.0</small><a href="https://sketchfab.com/3d-models/lamassu-british-museum-optimised-cc-by-40-d3672ddd0d904e8eac1ed7468a37e212" target="_blank" rel="noreferrer">المصدر والترخيص ↗</a></div>
+            </article>
+          </div>
+          <p className="museum-note">اسحب داخل نافذة المجسّم للتدوير، واستخدم التكبير لاستكشاف التفاصيل. قد يحتاج العرض إلى اتصال إنترنت لتحميل النموذج من Sketchfab.</p>
         </section>
 
         <section className="timeline-section section-wrap" id="timeline">
