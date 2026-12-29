@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowDown, ArrowLeft, BookOpen, Camera, Compass, Menu, Search, Volume2, X } from 'lucide-react'
-import { eras, features } from './data/history'
+import { eras, features, type Era } from './data/history'
 
 function App() {
   const [progress, setProgress] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [searchOpen, setSearchOpen] = useState(false)
-  const [soundOn, setSoundOn] = useState(false)
+  const [selectedEra, setSelectedEra] = useState<Era | null>(null)
 
   useEffect(() => {
     const update = () => {
@@ -61,14 +61,14 @@ function App() {
         </nav>
         <div className="top-actions">
           <button className="icon-button" aria-label="البحث" onClick={() => setSearchOpen(!searchOpen)}><Search size={18}/></button>
-          <button className="icon-button sound-toggle" aria-label="المؤثرات الصوتية" onClick={() => setSoundOn(!soundOn)}><Volume2 size={18}/><span>{soundOn ? 'الصوت مفعّل' : 'الصوت مغلق'}</span></button>
+          
           <button className="icon-button mobile-menu" aria-label="القائمة" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
         </div>
       </header>
 
       {searchOpen && <div className="search-panel">
         <div className="search-inner"><Search size={20}/><input autoFocus value={query} onChange={e => setQuery(e.target.value)} placeholder="ابحث عن حضارة أو مدينة أو حقبة..." /><button onClick={() => { setSearchOpen(false); setQuery('') }}><X/></button></div>
-        {query && <div className="search-results">{filteredEras.slice(0, 6).map(era => <button key={era.id} onClick={() => { setSearchOpen(false); goTo('timeline') }}><span>{era.period}</span><b>{era.title}</b><ArrowLeft size={15}/></button>)}{filteredEras.length === 0 && <p>لا توجد نتائج ضمن الفهرس الأولي.</p>}</div>}
+        {query && <div className="search-results">{filteredEras.slice(0, 6).map(era => <button key={era.id} onClick={() => { setSelectedEra(era); setSearchOpen(false); goTo('timeline') }}><span>{era.period}</span><b>{era.title}</b><ArrowLeft size={15}/></button>)}{filteredEras.length === 0 && <p>لا توجد نتائج ضمن الفهرس الأولي.</p>}</div>}
       </div>}
 
       <main id="home">
@@ -96,7 +96,7 @@ function App() {
 
         <section className="timeline-section section-wrap" id="timeline">
           <div className="section-heading" data-reveal><div><p className="overline">02 / التسلسل التاريخي</p><h2>رحلة عبر <em>العصور</em></h2></div><p>محطات رئيسية من أقدم الشواهد إلى العراق المعاصر. التواريخ القديمة تقريبية حيث تختلف الدراسات.</p></div>
-          <div className="era-list">{eras.map((era, index) => <article className="era-card" key={era.id} data-font={era.fontTheme} data-color={era.colorTheme} data-reveal><div className="era-number">{String(index + 1).padStart(2, '0')}</div><div className="era-content"><span className="era-period">{era.period}</span><h3>{era.title}</h3><h4>{era.subtitle}</h4><p>{era.description}</p></div><span className="era-category">{era.category}</span><button className="era-arrow" aria-label={`عرض ${era.title}`} onClick={() => setQuery(era.title)}><ArrowLeft size={18}/></button></article>)}</div>
+          <div className="era-list">{eras.map((era, index) => <article className="era-card" key={era.id} data-font={era.fontTheme} data-color={era.colorTheme} data-reveal><div className="era-number">{String(index + 1).padStart(2, '0')}</div><div className="era-content"><span className="era-period">{era.period}</span><h3>{era.title}</h3><h4>{era.subtitle}</h4><p>{era.description}</p></div><span className="era-category">{era.category}</span><button className="era-arrow" aria-label={`عرض ${era.title}`} onClick={() => setSelectedEra(era)}><ArrowLeft size={18}/></button></article>)}</div>
           <p className="editorial-note">هذا فهرس تأسيسي للعصور، وليس بديلاً عن المقالات التفصيلية والمراجع العلمية التي ستضاف ضمن مراحل التوثيق.</p>
         </section>
 
@@ -113,6 +113,18 @@ function App() {
       </main>
 
       <footer className="footer"><div className="footer-brand"><img className="footer-logo" src="/iraq-memory/iraq-mark.svg" alt="" /><div><b>IRAQ — ذاكرة الحضارة</b><small>مشروع توثيقي مفتوح يتوسع بالمصادر والمعرفة.</small></div></div><span>© 2026 · IRAQ MEMORY PROJECT</span></footer>
+      {selectedEra && <div className="era-modal-backdrop" role="presentation" onClick={() => setSelectedEra(null)}>
+        <section className="era-modal" role="dialog" aria-modal="true" aria-labelledby="era-modal-title" onClick={e => e.stopPropagation()} data-font={selectedEra.fontTheme} data-color={selectedEra.colorTheme}>
+          <button className="era-modal-close" aria-label="إغلاق" onClick={() => setSelectedEra(null)}><X size={20}/></button>
+          <span className="era-modal-kicker">{selectedEra.category} · بطاقة تعريف تاريخية</span>
+          <p className="era-modal-period">{selectedEra.period}</p>
+          <h2 id="era-modal-title">{selectedEra.title}</h2>
+          <h3>{selectedEra.subtitle}</h3>
+          <p className="era-modal-description">{selectedEra.description}</p>
+          <div className="era-modal-note">هذه بطاقة تمهيدية ضمن الفهرس. ستُضاف إليها لاحقاً الأحداث المفصلة، والمواقع، والشواهد الأثرية، والصور الموثقة، والمراجع.</div>
+          <button className="era-modal-action" onClick={() => { setSelectedEra(null); goTo('archive') }}>انتقل إلى أدوات التوثيق <ArrowLeft size={16}/></button>
+        </section>
+      </div>}
       <div className="progress-label" aria-live="off">{progress}% <span>من الرحلة</span></div>
     </>
   )
