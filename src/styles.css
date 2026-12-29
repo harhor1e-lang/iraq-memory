@@ -646,8 +646,8 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
   .era-card:hover,.feature-card:hover,.atlas-site:hover,.museum-object:hover{transform:none}
 }
 
-/* Local image recovery: never leave a blank historical card or modal. */
-.era-card-image.image-has-fallback{background:#17231d}
-.era-card-image img.image-fallback{object-fit:cover;filter:none;opacity:1;animation:none}
-.era-modal-figure.image-has-fallback{background:#17231d;min-height:0;display:block}
-.era-modal-figure img.image-fallback{max-height:390px;object-fit:cover;filter:none}
+/* Missing historical photography: never substitute an unrelated illustration. */
+.era-card-image.image-has-fallback,.era-modal-figure.image-has-fallback{position:relative;display:grid;place-items:center;min-height:150px;background:linear-gradient(145deg,#17231d,#263a30);overflow:hidden}
+.era-card-image.image-has-fallback::after,.era-modal-figure.image-has-fallback::after{content:"الصورة الأصلية غير متاحة حالياً · يجري توثيق بديل موثوق";max-width:80%;padding:14px 18px;border:1px solid rgba(222,190,125,.28);border-radius:14px;color:#e8d7b4;text-align:center;font-size:12px;line-height:1.9;letter-spacing:.01em}
+.era-card-image.image-has-fallback img,.era-modal-figure.image-has-fallback img{display:none}
+.era-modal-figure.image-has-fallback{min-height:190px}
