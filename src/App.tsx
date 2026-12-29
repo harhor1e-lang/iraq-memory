@@ -8,6 +8,7 @@ function App() {
   const [query, setQuery] = useState('')
   const [searchOpen, setSearchOpen] = useState(false)
   const [selectedEra, setSelectedEra] = useState<Era | null>(null)
+  const [selectedSite, setSelectedSite] = useState<(typeof atlasSites)[number] | null>(null)
 
   useEffect(() => {
     const update = () => {
@@ -64,18 +65,18 @@ function App() {
   }, [menuOpen])
 
   useEffect(() => {
-    if (!selectedEra) return
+    if (!selectedEra && !selectedSite) return
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setSelectedEra(null)
+      if (event.key === 'Escape') { setSelectedEra(null); setSelectedSite(null) }
     }
     window.addEventListener('keydown', closeOnEscape)
     return () => {
       document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', closeOnEscape)
     }
-  }, [selectedEra])
+  }, [selectedEra, selectedSite])
 
   const goTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
@@ -148,12 +149,12 @@ function App() {
           <div className="section-index" data-reveal><span>01 / البداية</span><i/></div>
           <div className="intro-copy" data-reveal><p className="overline">أرض بين نهرين</p><h2>ليست حكاية زمنٍ واحد،<br/><em>بل ذاكرة آلاف السنين.</em></h2></div>
           <div className="intro-atlas" data-reveal>
-            <div className="intro-atlas-map"><img src="/iraq-memory/iraq-provinces.svg" alt="خريطة محافظات العراق" loading="lazy"/><span className="atlas-river atlas-tigris">دجلة</span><span className="atlas-river atlas-euphrates">الفرات</span><span className="atlas-river atlas-shatt">شط العرب</span>{atlasSites.map(site => <button key={site.name} type="button" className="atlas-map-pin" style={{ left: site.x + '%', top: site.y + '%' }} aria-label={'افتح ' + site.name + ' — ' + site.region} title={site.name} onClick={() => { const era = eras.find(item => item.id === site.eraId); if (era) setSelectedEra(era) }}><span/><b>{site.name}</b></button>)}</div>
+            <div className="intro-atlas-map"><img src="/iraq-memory/iraq-provinces.svg" alt="خريطة محافظات العراق" loading="lazy"/><span className="atlas-river atlas-tigris">دجلة</span><span className="atlas-river atlas-euphrates">الفرات</span><span className="atlas-river atlas-shatt">شط العرب</span>{atlasSites.map(site => <button key={site.name} type="button" className="atlas-map-pin" style={{ left: site.x + '%', top: site.y + '%' }} aria-label={'افتح ' + site.name + ' — ' + site.region} title={site.name} onClick={() => { const era = eras.find(item => item.id === site.eraId); if (era) setSelectedSite(site) }}><span/><b>{site.name}</b></button>)}</div>
             <div className="intro-atlas-copy"><span className="atlas-kicker">من الجغرافيا إلى الذاكرة</span><h3>النهران ليسا خلفية للحكاية؛<br/><em>إنهما جزء من بدايتها.</em></h3><p>تتبّع أثر الماء والمدن والطرق في تاريخ أرض الرافدين، ثم انتقل بين العصور والقطع الأثرية الموثقة.</p><div className="atlas-stats"><div><b>15</b><span>محطة زمنية</span></div><div><b>4</b><span>قاعات حضارية</span></div><div><b>10</b><span>نماذج أثرية 3D</span></div></div></div>
           </div>
           <div className="atlas-sites" data-reveal>
             <div className="atlas-sites-heading"><span>محطات من خريطة الذاكرة</span><p>اختر موقعاً أثرياً لفتح الحقبة التي ينتمي إليها.</p></div>
-            <div className="atlas-sites-grid">{atlasSites.map(site => <button type="button" className="atlas-site" key={site.name} onClick={() => { const era = eras.find(item => item.id === site.eraId); if (era) setSelectedEra(era) }}><span className="atlas-site-region">{site.region}</span><b>{site.name}</b><small>{site.note}</small><i>استكشف الحقبة ←</i></button>)}</div>
+            <div className="atlas-sites-grid">{atlasSites.map(site => <button type="button" className="atlas-site" key={site.name} onClick={() => { const era = eras.find(item => item.id === site.eraId); if (era) setSelectedSite(site) }}><span className="atlas-site-region">{site.region}</span><b>{site.name}</b><small>{site.note}</small><i>استكشف الحقبة ←</i></button>)}</div>
           </div>
         </section>
 
@@ -218,6 +219,7 @@ function App() {
       </main>
 
       <footer className="footer"><div className="footer-brand"><span className="brand-emblem footer-emblem"><img src="/iraq-memory/iraq-provinces.svg" alt="" /><svg viewBox="0 0 600 680" aria-hidden="true"><path className="river-euphrates" d="M62 272 C83 281 99 300 111 321 C126 347 145 359 164 373 C190 391 215 405 233 425 C251 445 257 469 270 491 C285 514 309 535 329 554 C342 567 350 578 357 590"/><path className="river-tigris" d="M365 145 C374 171 387 193 385 218 C383 244 399 265 397 290 C395 316 377 337 368 359 C359 381 355 404 362 427 C370 451 384 473 383 496 C382 519 369 542 357 563 C353 573 354 582 357 590"/><path className="river-shatt" d="M357 590 C374 600 390 611 405 627 C418 641 430 655 444 670"/></svg></span><div><b>IRAQ — ذاكرة الحضارة</b><small>مشروع توثيقي مفتوح يتوسع بالمصادر والمعرفة.</small></div></div><span>© 2026 · IRAQ MEMORY PROJECT</span></footer>
+      {selectedSite && (() => { const siteEra = eras.find(item => item.id === selectedSite.eraId); const detail = siteEra ? eraDetails[siteEra.id] : undefined; return <div className="site-modal-backdrop" role="presentation" onClick={() => setSelectedSite(null)}><section className="site-modal" role="dialog" aria-modal="true" aria-labelledby="site-modal-title" onClick={e => e.stopPropagation()}><button className="site-modal-close" aria-label="إغلاق" onClick={() => setSelectedSite(null)}><X size={20}/></button><div className="site-modal-art"><span>ATLAS OF IRAQ · ARCHAEOLOGICAL SITE</span><div className="site-modal-orbit"><i/><i/><i/><b>𒀭</b></div><small>{selectedSite.region} · العراق</small></div><div className="site-modal-content"><span className="site-modal-kicker">ملف موقع أثري · {siteEra?.period ?? 'حقبة تاريخية'}</span><h2 id="site-modal-title">{selectedSite.name}</h2><p className="site-modal-note">{selectedSite.note}.</p><div className="site-modal-facts"><div><span>الموقع الجغرافي</span><b>{selectedSite.region}</b></div><div><span>الحقبة المرتبطة</span><b>{siteEra?.title ?? '—'}</b></div><div><span>التصنيف</span><b>موقع أثري عراقي</b></div></div>{detail && <><h3>ضمن السياق التاريخي</h3><p>{detail.lead}</p><h3>محطات مرتبطة</h3><ul>{detail.highlights.slice(0,3).map(item => <li key={item}>{item}</li>)}</ul></>}<p className="site-modal-caveat">هذا الملف جزء من أطلس تعريفي؛ مواضع العلامات على الخريطة تقريبية وليست إحداثيات مساحية.</p><div className="site-modal-actions"><button onClick={() => { if (siteEra) setSelectedEra(siteEra); setSelectedSite(null) }}>افتح ملف الحقبة التاريخية <ArrowLeft size={16}/></button><button onClick={() => setSelectedSite(null)}>إغلاق</button></div></div></section></div> })()}
       {selectedEra && <div className="era-modal-backdrop" role="presentation" onClick={() => setSelectedEra(null)}>
         <section className="era-modal" role="dialog" aria-modal="true" aria-labelledby="era-modal-title" onClick={e => e.stopPropagation()} data-font={selectedEra.fontTheme} data-color={selectedEra.colorTheme}>
           <button className="era-modal-close" aria-label="إغلاق" onClick={() => setSelectedEra(null)}><X size={20}/></button>
