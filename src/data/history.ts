@@ -55,8 +55,8 @@ export type EraDetail = {
   highlights: string[]
   places: string[]
   legacy: string
-  chapters?: { title: string; body: string }[]
-  sources?: { title: string; url: string }[]
+  chapters?: [string, string][]
+  sources?: [string, string][]
 }
 
 export const eraDetails: Record<string, EraDetail> = {
