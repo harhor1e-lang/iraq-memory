@@ -83,7 +83,7 @@ function App() {
       <main id="home">
         <section className="hero">
           <div className="hero-grid" />
-          <div className="hero-orb orb-one" /><div className="hero-orb orb-two" />
+          
           <div className="river-art" aria-hidden="true"><svg viewBox="0 0 1000 540" preserveAspectRatio="xMidYMid slice"><path d="M-30 390 C150 280 190 470 350 350 S560 210 650 320 S820 470 1030 240" /><path d="M-40 450 C120 350 220 510 380 400 S580 270 700 370 S850 500 1040 320" /><path d="M-20 330 C130 240 250 390 390 290 S600 170 720 270 S900 370 1030 190" /></svg></div>
           <div className="hero-content">
             <div className="eyebrow"><span/> أطلس الذاكرة العراقية <span className="eyebrow-line"/></div>
@@ -92,7 +92,7 @@ function App() {
             <p className="hero-description">من أقدم آثار الإنسان إلى العراق اليوم.</p>
             <div className="hero-actions"><button className="primary-button" onClick={() => goTo('journey')}>ابدأ الرحلة <ArrowLeft size={17}/></button><button className="text-button" onClick={() => goTo('museum')}>شاهد الآثار ثلاثية الأبعاد <ArrowLeft size={16}/></button><button className="text-button" onClick={() => goTo('timeline')}>استكشف الخط الزمني <ArrowDown size={16}/></button></div>
           </div>
-          <div className="hero-meta"><span>دجلة</span><i/><span>الفرات</span><i/><span>بلاد الرافدين</span></div>
+          
           <div className="hero-side-note">IRAQ · A CIVILIZATION ARCHIVE</div>
           <div className="scroll-cue"><span>مرّر لاكتشاف الحكاية</span><div><ArrowDown size={15}/></div></div>
         </section>
