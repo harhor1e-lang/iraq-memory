@@ -424,3 +424,30 @@ main,.topbar,.footer{position:relative;z-index:1}
 }
 @keyframes menu-backdrop-in{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.nav,.menu-backdrop{animation:none!important;transition:none!important}}
+
+
+/* Museum refinement: clearer hierarchy, keyboard focus and stable artifact cards. */
+.museum-hall{scroll-margin-top:92px}
+.museum-hall-heading{display:flex;align-items:center;gap:16px;margin:34px 0 18px;padding-bottom:14px;border-bottom:1px solid rgba(194,165,105,.18)}
+.museum-hall-heading>span{width:38px;height:38px;flex:none;display:grid;place-items:center;border:1px solid rgba(194,165,105,.35);border-radius:50%;color:#d5bd8b;font:12px "Playfair Display";background:radial-gradient(circle,rgba(194,165,105,.14),transparent 72%)}
+.museum-hall-heading h3{margin:0;color:#eee5d2;font-size:19px;font-weight:500}
+.museum-hall-heading p{margin:4px 0 0;color:#929b8e;font-size:11px;line-height:1.8}
+.museum-hall .museum-object{background:radial-gradient(ellipse at 50% 0%,rgba(194,165,105,.09),transparent 48%),linear-gradient(155deg,#1a241c,#101611 72%);border-color:rgba(194,165,105,.2)}
+.museum-hall .museum-object-copy{display:flex;flex-direction:column;align-items:flex-start}
+.museum-hall .museum-object-copy p{flex:1;min-height:0}
+.museum-hall .museum-object-copy small{margin-top:auto}
+.museum-object:focus-within{outline:2px solid rgba(213,189,139,.72);outline-offset:4px;border-color:rgba(213,189,139,.7)}
+.museum-object-copy a:focus-visible,.museum-hall-nav a:focus-visible{outline:2px solid #e4c98f;outline-offset:4px;border-radius:5px}
+.museum-hall-nav{scroll-padding-inline:16px;overscroll-behavior-inline:contain}
+.museum-hall-nav a:active{transform:scale(.97);background:rgba(194,165,105,.2)}
+.museum-viewer iframe{background:#101711}
+@media(max-width:600px){
+ .museum-hall-heading{gap:12px;margin-top:28px}
+ .museum-hall-heading>span{width:33px;height:33px}
+ .museum-hall-heading h3{font-size:17px}
+ .museum-hall-heading p{font-size:10px}
+ .museum-hall .museum-object-copy{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .museum-hall-nav a:active{transform:none}
+}
