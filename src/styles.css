@@ -73,3 +73,39 @@ main,.topbar,.footer{position:relative;z-index:1}
 .era-modal h3{font:500 16px var(--era-font,"IBM Plex Sans Arabic"),sans-serif;color:#d6d0c0;margin:8px 0 22px}.era-modal-description{font:15px/2.1 var(--era-font,"IBM Plex Sans Arabic"),sans-serif;color:#c0c4b9}.era-modal-note{margin-top:28px;padding:16px;border-inline-start:2px solid var(--modal-a);background:rgba(255,255,255,.035);font-size:12px;line-height:2;color:#aeb3a8}.era-modal-action{margin-top:25px;display:inline-flex;align-items:center;gap:15px;padding:12px 18px;border:1px solid color-mix(in srgb,var(--modal-a) 55%,transparent);background:color-mix(in srgb,var(--modal-b) 35%,transparent);color:#f1eadb;font-size:12px}
 @keyframes modal-fade{from{opacity:0}to{opacity:1}}@keyframes modal-rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:520px){.era-modal-backdrop{padding:12px}.era-modal{padding:52px 22px 26px}.era-modal h2{font-size:30px}.era-modal-description{font-size:13px}}
+
+
+/* Clear Iraq emblem: the real governorate map with both rivers */
+.brand-emblem,.map-emblem{position:relative;display:block;flex:none}
+.brand-emblem{width:48px;height:48px}
+.brand-emblem img,.map-emblem img{display:block;width:100%;height:100%;object-fit:contain}
+.brand-emblem svg,.map-emblem svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.brand-emblem .river-euphrates,.map-emblem .river-euphrates{fill:none;stroke:#78c9d1;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #50b8c8)}
+.brand-emblem .river-tigris,.map-emblem .river-tigris{fill:none;stroke:#e4c27e;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #d9ad62)}
+.map-emblem{width:min(76%,390px);height:320px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+.map-emblem .river-euphrates,.map-emblem .river-tigris{stroke-width:7}
+.footer-emblem{width:48px;height:48px}
+.standards-visual{min-height:420px;padding:35px 20px}
+.standards-visual .seal-caption{font:12px "IBM Plex Sans Arabic",sans-serif;letter-spacing:1px;color:#c9b17c}
+.standards-copy h2{font-size:clamp(30px,4vw,48px);line-height:1.45}
+.standards-copy>p:not(.overline){font-size:14px;line-height:2}
+.era-content h4,.era-content p{display:none}
+.era-card{min-height:102px;padding-block:22px}
+.section-heading{margin-bottom:30px}
+.intro{padding-block:80px}
+.intro-copy h2{font-size:clamp(30px,5vw,52px)}
+.feature-card{min-height:210px}
+.feature-symbol{margin:26px 0 14px}
+@media(max-width:700px){
+ .brand-emblem{width:42px;height:42px}
+ .map-emblem{width:min(86%,340px);height:290px}
+ .standards{grid-template-columns:1fr;gap:32px}
+ .standards-visual{min-height:340px;order:1}
+ .standards-copy{order:2}
+ .feature-card{min-height:160px;padding:18px}
+ .feature-card p{font-size:11px}
+ .era-card{grid-template-columns:34px 1fr 28px;gap:12px}
+ .era-category{display:none}
+ .era-content h3{font-size:17px}
+ .standards-copy ul{display:none}
+}
