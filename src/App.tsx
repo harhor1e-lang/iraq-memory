@@ -83,13 +83,13 @@ function App() {
   }
 
   const atlasSites = [
-    { name: 'جرمو', region: 'شمال العراق', eraId: 'prehistory', note: 'قرية زراعية من عصور ما قبل التاريخ' },
-    { name: 'أريدو', region: 'جنوب العراق', eraId: 'ubaid', note: 'من أقدم مراكز الاستقرار والعمارة المعبدية' },
-    { name: 'أوروك', region: 'ذي قار', eraId: 'sumer', note: 'مدينة محورية في نشأة الكتابة والحياة الحضرية' },
-    { name: 'بابل', region: 'وسط العراق', eraId: 'babylon', note: 'مدينة ملكية كبرى وآثارها العمرانية' },
-    { name: 'نينوى', region: 'نينوى', eraId: 'assyria', note: 'عاصمة آشورية وقصور ومكتبات ملكية' },
-    { name: 'الحضر', region: 'نينوى', eraId: 'classical', note: 'مدينة محصنة بارزة من العصور الكلاسيكية' },
-    { name: 'سامراء', region: 'صلاح الدين', eraId: 'abbasid', note: 'مدينة عباسية ومشهد معماري فريد' },
+    { name: 'جرمو', region: 'شمال العراق', eraId: 'prehistory', note: 'قرية زراعية من عصور ما قبل التاريخ', x: 56, y: 29 },
+    { name: 'أريدو', region: 'جنوب العراق', eraId: 'ubaid', note: 'من أقدم مراكز الاستقرار والعمارة المعبدية', x: 67, y: 86 },
+    { name: 'أوروك', region: 'ذي قار', eraId: 'sumer', note: 'مدينة محورية في نشأة الكتابة والحياة الحضرية', x: 65, y: 80 },
+    { name: 'بابل', region: 'وسط العراق', eraId: 'babylon', note: 'مدينة ملكية كبرى وآثارها العمرانية', x: 51, y: 67 },
+    { name: 'نينوى', region: 'نينوى', eraId: 'assyria', note: 'عاصمة آشورية وقصور ومكتبات ملكية', x: 45, y: 30 },
+    { name: 'الحضر', region: 'نينوى', eraId: 'classical', note: 'مدينة محصنة بارزة من العصور الكلاسيكية', x: 42, y: 38 },
+    { name: 'سامراء', region: 'صلاح الدين', eraId: 'abbasid', note: 'مدينة عباسية ومشهد معماري فريد', x: 50, y: 48 },
   ]
 
   return (
@@ -140,7 +140,7 @@ function App() {
           <div className="section-index" data-reveal><span>01 / البداية</span><i/></div>
           <div className="intro-copy" data-reveal><p className="overline">أرض بين نهرين</p><h2>ليست حكاية زمنٍ واحد،<br/><em>بل ذاكرة آلاف السنين.</em></h2></div>
           <div className="intro-atlas" data-reveal>
-            <div className="intro-atlas-map"><img src="/iraq-memory/iraq-provinces.svg" alt="خريطة محافظات العراق" loading="lazy"/><span className="atlas-river atlas-tigris">دجلة</span><span className="atlas-river atlas-euphrates">الفرات</span><span className="atlas-river atlas-shatt">شط العرب</span></div>
+            <div className="intro-atlas-map"><img src="/iraq-memory/iraq-provinces.svg" alt="خريطة محافظات العراق" loading="lazy"/><span className="atlas-river atlas-tigris">دجلة</span><span className="atlas-river atlas-euphrates">الفرات</span><span className="atlas-river atlas-shatt">شط العرب</span>{atlasSites.map(site => <button key={site.name} type="button" className="atlas-map-pin" style={{ left: site.x + '%', top: site.y + '%' }} aria-label={'افتح ' + site.name + ' — ' + site.region} title={site.name} onClick={() => { const era = eras.find(item => item.id === site.eraId); if (era) setSelectedEra(era) }}><span/><b>{site.name}</b></button>)}</div>
             <div className="intro-atlas-copy"><span className="atlas-kicker">من الجغرافيا إلى الذاكرة</span><h3>النهران ليسا خلفية للحكاية؛<br/><em>إنهما جزء من بدايتها.</em></h3><p>تتبّع أثر الماء والمدن والطرق في تاريخ أرض الرافدين، ثم انتقل بين العصور والقطع الأثرية الموثقة.</p><div className="atlas-stats"><div><b>15</b><span>محطة زمنية</span></div><div><b>4</b><span>قاعات حضارية</span></div><div><b>10</b><span>نماذج أثرية 3D</span></div></div></div>
           </div>
           <div className="atlas-sites" data-reveal>
