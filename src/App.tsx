@@ -82,6 +82,16 @@ function App() {
     setMenuOpen(false)
   }
 
+  const atlasSites = [
+    { name: 'جرمو', region: 'شمال العراق', eraId: 'prehistory', note: 'قرية زراعية من عصور ما قبل التاريخ' },
+    { name: 'أريدو', region: 'جنوب العراق', eraId: 'ubaid', note: 'من أقدم مراكز الاستقرار والعمارة المعبدية' },
+    { name: 'أوروك', region: 'ذي قار', eraId: 'sumer', note: 'مدينة محورية في نشأة الكتابة والحياة الحضرية' },
+    { name: 'بابل', region: 'وسط العراق', eraId: 'babylon', note: 'مدينة ملكية كبرى وآثارها العمرانية' },
+    { name: 'نينوى', region: 'نينوى', eraId: 'assyria', note: 'عاصمة آشورية وقصور ومكتبات ملكية' },
+    { name: 'الحضر', region: 'نينوى', eraId: 'classical', note: 'مدينة محصنة بارزة من العصور الكلاسيكية' },
+    { name: 'سامراء', region: 'صلاح الدين', eraId: 'abbasid', note: 'مدينة عباسية ومشهد معماري فريد' },
+  ]
+
   return (
     <>
       <div className="progress-track" aria-label="تقدم التصفح"><span style={{ width: `${progress}%` }} /></div>
@@ -132,6 +142,10 @@ function App() {
           <div className="intro-atlas" data-reveal>
             <div className="intro-atlas-map"><img src="/iraq-memory/iraq-provinces.svg" alt="خريطة محافظات العراق" loading="lazy"/><span className="atlas-river atlas-tigris">دجلة</span><span className="atlas-river atlas-euphrates">الفرات</span><span className="atlas-river atlas-shatt">شط العرب</span></div>
             <div className="intro-atlas-copy"><span className="atlas-kicker">من الجغرافيا إلى الذاكرة</span><h3>النهران ليسا خلفية للحكاية؛<br/><em>إنهما جزء من بدايتها.</em></h3><p>تتبّع أثر الماء والمدن والطرق في تاريخ أرض الرافدين، ثم انتقل بين العصور والقطع الأثرية الموثقة.</p><div className="atlas-stats"><div><b>15</b><span>محطة زمنية</span></div><div><b>4</b><span>قاعات حضارية</span></div><div><b>10</b><span>نماذج أثرية 3D</span></div></div></div>
+          </div>
+          <div className="atlas-sites" data-reveal>
+            <div className="atlas-sites-heading"><span>محطات من خريطة الذاكرة</span><p>اختر موقعاً أثرياً لفتح الحقبة التي ينتمي إليها.</p></div>
+            <div className="atlas-sites-grid">{atlasSites.map(site => <button type="button" className="atlas-site" key={site.name} onClick={() => { const era = eras.find(item => item.id === site.eraId); if (era) setSelectedEra(era) }}><span className="atlas-site-region">{site.region}</span><b>{site.name}</b><small>{site.note}</small><i>استكشف الحقبة ←</i></button>)}</div>
           </div>
         </section>
 
