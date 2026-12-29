@@ -349,3 +349,19 @@ main,.topbar,.footer{position:relative;z-index:1}
  .museum-object:last-child .museum-viewer{aspect-ratio:4/3}
  .museum-viewer{aspect-ratio:4/3}
 }
+
+/* Museum galleries: four distinct civilization halls, responsive artifact grid. */
+.museum-hall{margin:34px 0 46px;scroll-margin-top:90px}
+.museum-hall-heading{display:flex;align-items:center;gap:15px;margin:0 0 18px;padding:0 0 14px;border-bottom:1px solid rgba(194,165,105,.2)}
+.museum-hall-heading>span{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border:1px solid rgba(194,165,105,.4);border-radius:50%;color:#c4a76d;font-family:serif;font-size:15px}
+.museum-hall-heading h3{margin:0;color:#f0e5ce;font-size:20px}
+.museum-hall-heading p{margin:3px 0 0;color:#92998d;font-size:11px;line-height:1.8}
+.museum-hall-nav{display:flex;gap:9px;overflow-x:auto;padding:5px 1px 12px;scrollbar-width:thin}
+.museum-hall-nav a{flex:0 0 auto;padding:9px 15px;border:1px solid rgba(194,165,105,.28);border-radius:30px;color:#d6c49d;text-decoration:none;font-size:11px;background:rgba(194,165,105,.06);transition:background .25s,border-color .25s}
+.museum-hall-nav a:hover{background:rgba(194,165,105,.16);border-color:rgba(194,165,105,.6)}
+.museum-hall .museum-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.museum-hall .museum-object{height:100%;display:flex;flex-direction:column}
+.museum-hall .museum-object-copy{flex:1}
+.museum-hall .museum-object-copy p{min-height:72px}
+@media(max-width:900px){.museum-hall .museum-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.museum-hall{margin:26px 0 36px}.museum-hall .museum-grid{grid-template-columns:minmax(0,1fr)}.museum-hall-heading h3{font-size:18px}.museum-hall .museum-object-copy p{min-height:0}}
