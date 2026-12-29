@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowDown, ArrowLeft, BookOpen, Camera, Compass, Menu, Search, Volume2, X } from 'lucide-react'
+import { ArrowDown, ArrowLeft, BookOpen, Camera, Compass, Menu, Search, X } from 'lucide-react'
 import { eras, features, type Era } from './data/history'
 
 function App() {
