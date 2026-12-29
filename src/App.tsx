@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowDown, ArrowLeft, BookOpen, Camera, Compass, Menu, Search, X } from 'lucide-react'
-import { eras, features, type Era } from './data/history'
+import { eras, eraDetails, features, type Era } from './data/history'
 
 function App() {
   const [progress, setProgress] = useState(0)
@@ -96,7 +96,7 @@ function App() {
 
         <section className="timeline-section section-wrap" id="timeline">
           <div className="section-heading" data-reveal><div><p className="overline">02 / التسلسل التاريخي</p><h2>رحلة عبر <em>العصور</em></h2></div></div>
-          <div className="era-list">{eras.map((era, index) => <article className="era-card" key={era.id} data-font={era.fontTheme} data-color={era.colorTheme} data-reveal><div className="era-number">{String(index + 1).padStart(2, '0')}</div><div className="era-content"><span className="era-period">{era.period}</span><h3>{era.title}</h3><h4>{era.subtitle}</h4><p>{era.description}</p></div><span className="era-category">{era.category}</span><button className="era-arrow" aria-label={`عرض ${era.title}`} onClick={() => setSelectedEra(era)}><ArrowLeft size={18}/></button></article>)}</div>
+          <div className="era-list">{eras.map((era, index) => <article className="era-card" key={era.id} data-era={era.id} data-font={era.fontTheme} data-color={era.colorTheme} data-reveal onClick={() => setSelectedEra(era)}><div className="era-number"><span>{String(index + 1).padStart(2, '0')}</span><i/></div><div className="era-content"><span className="era-period">{era.period}</span><h3>{era.title}</h3><h4>{era.subtitle}</h4><p>{era.description}</p></div><span className="era-category">{era.category}</span><button className="era-arrow" aria-label={`عرض ${era.title}`} onClick={e => { e.stopPropagation(); setSelectedEra(era) }}><ArrowLeft size={18}/></button></article>)}</div>
           
         </section>
 
@@ -116,13 +116,16 @@ function App() {
       {selectedEra && <div className="era-modal-backdrop" role="presentation" onClick={() => setSelectedEra(null)}>
         <section className="era-modal" role="dialog" aria-modal="true" aria-labelledby="era-modal-title" onClick={e => e.stopPropagation()} data-font={selectedEra.fontTheme} data-color={selectedEra.colorTheme}>
           <button className="era-modal-close" aria-label="إغلاق" onClick={() => setSelectedEra(null)}><X size={20}/></button>
-          <span className="era-modal-kicker">{selectedEra.category} · بطاقة تعريف تاريخية</span>
-          <p className="era-modal-period">{selectedEra.period}</p>
+          <span className="era-modal-kicker">{selectedEra.category} · {selectedEra.period}</span>
           <h2 id="era-modal-title">{selectedEra.title}</h2>
           <h3>{selectedEra.subtitle}</h3>
-          <p className="era-modal-description">{selectedEra.description}</p>
-          <div className="era-modal-note">هذه بطاقة تمهيدية ضمن الفهرس. ستُضاف إليها لاحقاً الأحداث المفصلة، والمواقع، والشواهد الأثرية، والصور الموثقة، والمراجع.</div>
-          <button className="era-modal-action" onClick={() => { setSelectedEra(null); goTo('archive') }}>انتقل إلى أدوات التوثيق <ArrowLeft size={16}/></button>
+          <p className="era-modal-description">{eraDetails[selectedEra.id]?.lead ?? selectedEra.description}</p>
+          <div className="era-detail-grid">
+            <div><span className="era-detail-label">محطات بارزة</span><ul>{(eraDetails[selectedEra.id]?.highlights ?? []).map(item => <li key={item}>{item}</li>)}</ul></div>
+            <div><span className="era-detail-label">مواقع مرتبطة</span><div className="era-place-list">{(eraDetails[selectedEra.id]?.places ?? []).map(item => <span key={item}>{item}</span>)}</div></div>
+          </div>
+          <div className="era-modal-note"><b>الإرث:</b> {eraDetails[selectedEra.id]?.legacy}</div>
+          <button className="era-modal-action" onClick={() => setSelectedEra(null)}>العودة إلى العصور <ArrowLeft size={16}/></button>
         </section>
       </div>}
       <div className="progress-label" aria-live="off">{progress}% <span>من الرحلة</span></div>
