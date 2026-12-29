@@ -462,3 +462,14 @@ main,.topbar,.footer{position:relative;z-index:1}
 .search-results button small{color:#92998d;font-size:9px;white-space:nowrap}
 .search-results button:focus-visible{outline:2px solid #d7bc82;outline-offset:2px}
 @media(max-width:600px){.search-panel{top:71px;padding:16px 15px}.search-results{max-height:62vh;grid-template-columns:1fr}.search-results button{padding:11px 12px}.search-results button small{display:none}}
+
+
+/* Era dialog chronology controls */
+.era-modal-navigation{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 10px;padding:12px 0;border-top:1px solid rgba(194,165,105,.2);border-bottom:1px solid rgba(194,165,105,.2)}
+.era-modal-navigation>span{color:#9c9d8e;font:11px "Playfair Display",serif;letter-spacing:1px;white-space:nowrap}
+.era-modal-navigation button{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:9px 12px;border:1px solid rgba(194,165,105,.25);border-radius:11px;background:rgba(194,165,105,.07);color:#e1d2b3;font:inherit;font-size:12px;transition:background .2s,border-color .2s,transform .2s}
+.era-modal-navigation button:hover:not(:disabled){background:rgba(194,165,105,.16);border-color:rgba(194,165,105,.55);transform:translateY(-1px)}
+.era-modal-navigation button:focus-visible{outline:2px solid #e4c98f;outline-offset:3px}
+.era-modal-navigation button:disabled{opacity:.3;cursor:not-allowed}
+@media(max-width:420px){.era-modal-navigation button{gap:5px;padding:8px;font-size:11px}.era-modal-navigation{gap:6px}}
+@media(prefers-reduced-motion:reduce){.era-modal-navigation button{transition:none}.era-modal-navigation button:hover:not(:disabled){transform:none}}
