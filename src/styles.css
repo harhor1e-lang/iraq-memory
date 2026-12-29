@@ -451,3 +451,14 @@ main,.topbar,.footer{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){
  .museum-hall-nav a:active{transform:none}
 }
+
+
+/* Historical search results: readable, complete and comfortable on touch screens. */
+.search-results{max-height:min(58vh,520px);overflow-y:auto;overscroll-behavior:contain;padding:2px 1px 5px}
+.search-results .search-count{grid-column:1/-1;margin:0 0 5px;padding:8px 2px;color:#c8b17f;font-size:11px;line-height:1.8}
+.search-results button{min-width:0;min-height:54px;border-radius:12px;transition:background .2s,border-color .2s,transform .2s}
+.search-results button:hover{background:rgba(199,166,106,.12);border-color:rgba(199,166,106,.38)}
+.search-results button:active{transform:scale(.99)}
+.search-results button small{color:#92998d;font-size:9px;white-space:nowrap}
+.search-results button:focus-visible{outline:2px solid #d7bc82;outline-offset:2px}
+@media(max-width:600px){.search-panel{top:71px;padding:16px 15px}.search-results{max-height:62vh;grid-template-columns:1fr}.search-results button{padding:11px 12px}.search-results button small{display:none}}
