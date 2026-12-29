@@ -51,7 +51,7 @@ function App() {
       <div className="progress-track" aria-label="تقدم التصفح"><span style={{ width: `${progress}%` }} /></div>
       <header className="topbar">
         <a className="brand" href="#home" aria-label="ذاكرة الحضارة">
-          <span className="brand-mark">ع</span><span><b>IRAQ</b><small>ذاكرة الحضارة</small></span>
+          <img className="brand-logo" src="/iraq-memory/iraq-mark.svg" alt="" /><span><b>IRAQ</b><small>ذاكرة الحضارة</small></span>
         </a>
         <nav className={menuOpen ? 'nav open' : 'nav'}>
           <button onClick={() => goTo('journey')}>الرحلة</button>
@@ -112,7 +112,7 @@ function App() {
         </section>
       </main>
 
-      <footer className="footer"><div className="footer-brand"><span className="brand-mark">ع</span><div><b>IRAQ — ذاكرة الحضارة</b><small>مشروع توثيقي مفتوح يتوسع بالمصادر والمعرفة.</small></div></div><span>© 2026 · IRAQ MEMORY PROJECT</span></footer>
+      <footer className="footer"><div className="footer-brand"><img className="footer-logo" src="/iraq-memory/iraq-mark.svg" alt="" /><div><b>IRAQ — ذاكرة الحضارة</b><small>مشروع توثيقي مفتوح يتوسع بالمصادر والمعرفة.</small></div></div><span>© 2026 · IRAQ MEMORY PROJECT</span></footer>
       <div className="progress-label" aria-live="off">{progress}% <span>من الرحلة</span></div>
     </>
   )
