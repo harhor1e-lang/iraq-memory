@@ -12,6 +12,6 @@
   "background_color": "#101310",
   "theme_color": "#101310",
   "icons": [
-    { "src": "/iraq-memory/iraq-provinces.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "/iraq-memory/iraq-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
 }
