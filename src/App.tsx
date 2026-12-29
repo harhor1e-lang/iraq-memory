@@ -91,7 +91,7 @@ function App() {
   const filteredCityNames = useMemo(() => {
     const normalize = (value: string) => value
       .toLocaleLowerCase('ar')
-      .replace(/[\\u064B-\\u065F\\u0670\\u0640]/g, '')
+      .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
       .replace(/[أإآٱ]/g, 'ا')
       .trim()
     const needle = normalize(query)
