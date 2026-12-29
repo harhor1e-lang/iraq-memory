@@ -1,0 +1,17 @@
+{
+  "id": "/iraq-memory/",
+  "name": "IRAQ — ذاكرة الحضارة",
+  "short_name": "ذاكرة الحضارة",
+  "description": "رحلة تفاعلية في تاريخ العراق وحضاراته حتى 2026",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/iraq-memory/",
+  "scope": "/iraq-memory/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#101310",
+  "theme_color": "#101310",
+  "icons": [
+    { "src": "/iraq-memory/iraq-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
