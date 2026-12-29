@@ -255,3 +255,52 @@ main,.topbar,.footer{position:relative;z-index:1}
  .era-arrow svg{width:14px;height:14px}
 }
 @media(prefers-reduced-motion:reduce){.era-card{transition:none}}
+
+
+/* Cinematic opening identity and real, hosted 3D heritage models */
+.hero-identity{
+ position:absolute;z-index:3;top:clamp(82px,12vh,132px);inset-inline-start:clamp(22px,7vw,108px);
+ display:flex;align-items:center;gap:13px;color:#d6c49a;
+ font:10px "Playfair Display",serif;letter-spacing:2.5px;
+}
+.hero-identity img{width:48px;height:54px;object-fit:contain;filter:drop-shadow(0 0 15px rgba(198,166,104,.3))}
+.hero-identity i{width:42px;height:1px;background:linear-gradient(90deg,#b89b67,transparent)}
+.hero-identity small{font:11px "IBM Plex Sans Arabic",sans-serif;letter-spacing:0;color:#b7b6a6}
+.hero-content{position:relative;z-index:2}
+.hero .hero-kicker{color:#d1b77f}
+.hero h1 em{color:#d7bc82;text-shadow:0 8px 35px rgba(195,158,91,.17)}
+.hero .primary-button{box-shadow:0 8px 28px rgba(178,139,72,.2)}
+.museum-section{padding-top:clamp(55px,8vw,105px);padding-bottom:clamp(65px,9vw,115px)}
+.museum-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:30px}
+.museum-intro{max-width:650px;color:#aeb4a8;font-size:13px;line-height:2;margin-top:12px}
+.museum-stamp{flex:none;border:1px solid rgba(195,166,111,.4);border-radius:50%;width:68px;height:68px;display:grid;place-content:center;text-align:center;color:#c9ad76;font:11px/1.35 "Playfair Display";letter-spacing:2px;transform:rotate(-10deg);box-shadow:0 0 0 7px rgba(195,166,111,.045),0 0 30px rgba(195,166,111,.08)}
+.museum-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.museum-object{min-width:0;overflow:hidden;border:1px solid rgba(194,165,105,.22);border-radius:20px;background:linear-gradient(155deg,rgba(194,165,105,.09),rgba(19,25,20,.96) 45%);box-shadow:0 15px 40px rgba(0,0,0,.2);transition:transform .4s,border-color .4s,box-shadow .4s}
+.museum-object:hover{transform:translateY(-5px);border-color:rgba(194,165,105,.52);box-shadow:0 20px 48px rgba(0,0,0,.32)}
+.museum-viewer{position:relative;width:100%;aspect-ratio:4/3;background:radial-gradient(ellipse at center,#344238,#0c110e 75%);overflow:hidden}
+.museum-viewer:after{content:"";position:absolute;inset:0;pointer-events:none;border-bottom:1px solid rgba(206,180,128,.2);box-shadow:inset 0 -25px 35px rgba(0,0,0,.16)}
+.museum-viewer iframe{display:block;width:100%;height:100%;border:0}
+.museum-object-copy{padding:19px 20px 21px}
+.museum-object-copy>span{color:#c4a76d;font-size:10px;letter-spacing:.3px}
+.museum-object-copy h3{font-size:21px;line-height:1.5;color:#f1e8d5;margin:7px 0}
+.museum-object-copy p{font-size:11px;line-height:2;color:#b1b7aa;min-height:66px;margin:0 0 10px}
+.museum-object-copy small{display:block;color:#858e80;font-size:9px;line-height:1.8;margin-bottom:9px}
+.museum-object-copy a{display:inline-block;color:#d5bd8b;font-size:10px;text-decoration:none;border-bottom:1px solid rgba(213,189,139,.4);padding-bottom:3px}
+.museum-note{margin-top:18px;color:#899387;font-size:10px;line-height:1.9}
+@media(max-width:900px){.museum-grid{grid-template-columns:1fr 1fr}.museum-object:last-child{grid-column:1/-1}.museum-object:last-child .museum-viewer{aspect-ratio:16/7}}
+@media(max-width:600px){
+ .hero-identity{top:83px;inset-inline-start:18px;gap:8px;letter-spacing:1.2px}
+ .hero-identity img{width:38px;height:44px}
+ .hero-identity i{width:20px}
+ .hero-identity small{font-size:9px}
+ .museum-section{padding-top:48px;padding-bottom:65px}
+ .museum-heading{align-items:center}
+ .museum-stamp{width:54px;height:54px;font-size:9px}
+ .museum-grid{grid-template-columns:1fr;gap:14px}
+ .museum-object:last-child{grid-column:auto}
+ .museum-object:last-child .museum-viewer{aspect-ratio:4/3}
+ .museum-viewer{aspect-ratio:4/3}
+ .museum-object-copy{padding:16px}
+ .museum-object-copy p{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){.museum-object{transition:none}.hero-identity{animation:none}}
