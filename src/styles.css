@@ -80,8 +80,8 @@ main,.topbar,.footer{position:relative;z-index:1}
 .brand-emblem{width:48px;height:48px}
 .brand-emblem img,.map-emblem img{display:block;width:100%;height:100%;object-fit:contain}
 .brand-emblem svg,.map-emblem svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.brand-emblem .river-euphrates,.map-emblem .river-euphrates{fill:none;stroke:#78c9d1;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #50b8c8)}
-.brand-emblem .river-tigris,.map-emblem .river-tigris{fill:none;stroke:#e4c27e;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #d9ad62)}
+.brand-emblem .river-euphrates,.map-emblem .river-euphrates{fill:none;stroke:#55aeca;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #50b8c8)}
+.brand-emblem .river-tigris,.map-emblem .river-tigris{fill:none;stroke:#72c9c2;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #50b8c8)}
 .map-emblem{width:min(76%,390px);height:320px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
 .map-emblem .river-euphrates,.map-emblem .river-tigris{stroke-width:7}
 .footer-emblem{width:48px;height:48px}
@@ -112,6 +112,6 @@ main,.topbar,.footer{position:relative;z-index:1}
 
 
 /* The two headstreams remain distinct; only the shared Shatt al-Arab joins them */
-.brand-emblem .river-shatt,.map-emblem .river-shatt{fill:none;stroke:#78c9d1;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #50b8c8)}
+.brand-emblem .river-shatt,.map-emblem .river-shatt{fill:none;stroke:#5bbfc0;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #50b8c8)}
 .map-emblem .river-euphrates,.map-emblem .river-tigris{stroke-width:6;opacity:.98}
 .map-emblem .river-shatt{stroke-width:6}
