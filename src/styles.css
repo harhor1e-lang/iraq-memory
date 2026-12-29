@@ -387,3 +387,19 @@ main,.topbar,.footer{position:relative;z-index:1}
 @keyframes atlas-label-glow{from{box-shadow:0 0 8px rgba(75,183,194,.08)}to{box-shadow:0 0 24px rgba(75,183,194,.24)}}
 @media(max-width:700px){.intro-atlas{grid-template-columns:1fr;gap:8px;margin-top:25px;padding:20px;border-radius:22px}.intro-atlas-map{min-height:245px}.intro-atlas-map img{height:250px;width:min(88%,300px)}.atlas-tigris{right:9%;top:14%}.atlas-euphrates{left:5%;top:45%}.atlas-shatt{right:10%;bottom:8%}.intro-atlas-copy h3{font-size:23px}.atlas-stats{justify-content:space-between;gap:10px}.atlas-stats b{font-size:23px}.atlas-stats span{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.intro-atlas-map img,.atlas-river{animation:none!important}}
+
+
+/* Mobile navigation: a real, accessible menu rather than a decorative icon */
+.menu-backdrop{display:none}
+@media(max-width:800px){
+  .topbar{z-index:70}
+  .menu-backdrop{display:block;position:fixed;inset:71px 0 0;z-index:60;width:100%;height:calc(100dvh - 71px);border:0;background:rgba(3,7,5,.62);backdrop-filter:blur(5px);animation:menu-backdrop-in .2s ease both}
+  .nav{z-index:71;top:68px;right:12px;left:12px;padding:12px;background:linear-gradient(155deg,#20291f,#111711);border:1px solid rgba(199,166,106,.32);border-radius:16px;box-shadow:0 22px 60px rgba(0,0,0,.48);gap:4px;transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+  .nav.open{display:flex;opacity:1;transform:translateY(0);pointer-events:auto}
+  .nav button{width:100%;min-height:48px;padding:12px 14px;text-align:right;border-radius:10px;font-size:14px;display:flex;align-items:center;justify-content:space-between}
+  .nav button+button{border-top:1px solid rgba(231,218,188,.08)}
+  .nav button:active,.nav button:focus-visible{background:rgba(199,166,106,.12);outline:1px solid rgba(199,166,106,.45)}
+  .mobile-menu{width:42px;height:42px;justify-content:center;border:1px solid rgba(199,166,106,.35);border-radius:12px;color:var(--gold);background:rgba(199,166,106,.07)}
+}
+@keyframes menu-backdrop-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.nav,.menu-backdrop{animation:none!important;transition:none!important}}
