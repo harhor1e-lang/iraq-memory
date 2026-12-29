@@ -92,7 +92,10 @@ function App() {
         <section className="intro section-wrap" id="journey">
           <div className="section-index" data-reveal><span>01 / البداية</span><i/></div>
           <div className="intro-copy" data-reveal><p className="overline">أرض بين نهرين</p><h2>ليست حكاية زمنٍ واحد،<br/><em>بل ذاكرة آلاف السنين.</em></h2></div>
-          
+          <div className="intro-atlas" data-reveal>
+            <div className="intro-atlas-map"><img src="/iraq-memory/iraq-provinces.svg" alt="خريطة محافظات العراق" loading="lazy"/><span className="atlas-river atlas-tigris">دجلة</span><span className="atlas-river atlas-euphrates">الفرات</span><span className="atlas-river atlas-shatt">شط العرب</span></div>
+            <div className="intro-atlas-copy"><span className="atlas-kicker">من الجغرافيا إلى الذاكرة</span><h3>النهران ليسا خلفية للحكاية؛<br/><em>إنهما جزء من بدايتها.</em></h3><p>تتبّع أثر الماء والمدن والطرق في تاريخ أرض الرافدين، ثم انتقل بين العصور والقطع الأثرية الموثقة.</p><div className="atlas-stats"><div><b>15</b><span>محطة زمنية</span></div><div><b>4</b><span>قاعات حضارية</span></div><div><b>10</b><span>نماذج أثرية 3D</span></div></div></div>
+          </div>
         </section>
 
         <section className="museum-section section-wrap" id="museum">
@@ -138,20 +141,20 @@ function App() {
         </section>
 
         <section className="timeline-section section-wrap" id="timeline">
-          <div className="section-heading" data-reveal><div><p className="overline">02 / التسلسل التاريخي</p><h2>رحلة عبر <em>العصور</em></h2></div></div>
+          <div className="section-heading" data-reveal><div><p className="overline">03 / التسلسل التاريخي</p><h2>رحلة عبر <em>العصور</em></h2></div></div>
           <div className="era-list">{eras.map((era, index) => <article className="era-card" key={era.id} data-era={era.id} data-font={era.fontTheme} data-color={era.colorTheme} data-reveal onClick={() => setSelectedEra(era)}><div className="era-card-image"><img src={era.image.url} alt={era.image.caption} loading="lazy" decoding="async" onError={e => { e.currentTarget.style.display = "none"; e.currentTarget.parentElement?.classList.add("image-unavailable") }}/></div><div className="era-number"><span>{String(index + 1).padStart(2, '0')}</span><i/></div><div className="era-content"><span className="era-period">{era.period}</span><h3>{era.title}</h3><h4>{era.subtitle}</h4><p>{era.description}</p></div><span className="era-category">{era.category}</span><button className="era-arrow" aria-label={`عرض ${era.title}`} onClick={e => { e.stopPropagation(); setSelectedEra(era) }}><ArrowLeft size={18}/></button></article>)}</div>
           
         </section>
 
         <section className="features-section" id="archive">
-          <div className="section-wrap"><div className="section-heading light" data-reveal><div><p className="overline">03 / أدوات الاستكشاف</p><h2>ذاكرة تُرى، <em>وتُقرأ</em></h2></div></div>
+          <div className="section-wrap"><div className="section-heading light" data-reveal><div><p className="overline">04 / أدوات الاستكشاف</p><h2>ذاكرة تُرى، <em>وتُقرأ</em></h2></div></div>
             <div className="feature-grid">{features.map((feature, i) => <article className="feature-card" key={feature.number} data-reveal><span>{feature.number}</span><div className="feature-symbol">{i === 0 ? <Compass/> : i === 1 ? <BookOpen/> : i === 2 ? <Camera/> : <Search/>}</div><h3>{feature.title}</h3><p>{feature.text}</p><b className="feature-line"/></article>)}</div>
           </div>
         </section>
 
         <section className="standards section-wrap" id="about">
           <div className="standards-visual" data-reveal><div className="map-emblem"><img src="/iraq-memory/iraq-provinces.svg" alt="خريطة العراق"/><svg viewBox="0 0 600 680" aria-hidden="true"><path className="river-euphrates" d="M 153.6 274.1 C 166.4 276.7 209.4 280.6 225.6 287.5 C 241.8 294.4 242.3 308.7 251.0 315.4 C 259.6 322.1 268.6 325.0 277.5 327.7 C 286.4 330.4 295.3 325.1 304.5 331.6 C 313.7 338.2 326.9 354.7 332.7 367.0 C 338.5 379.3 333.3 398.6 339.4 405.3 C 345.5 412.1 361.0 400.9 369.3 407.5 C 377.6 414.1 376.5 436.1 389.0 444.9 C 401.5 453.6 424.0 457.0 444.2 460.0 C 464.4 463.0 499.1 462.3 510.1 462.8"/><path className="river-tigris" d="M 224.3 121.5 C 228.7 126.0 243.4 141.4 250.7 148.6 C 258.0 155.8 264.0 154.3 267.9 164.8 C 271.8 175.3 270.8 198.6 274.2 211.7 C 277.6 224.8 284.3 235.1 288.4 243.4 C 292.5 251.7 295.2 254.8 298.8 261.5 C 302.4 268.3 303.7 272.8 310.0 283.9 C 316.3 295.0 318.2 312.6 336.4 328.3 C 354.6 344.1 393.0 363.8 419.3 378.4 C 445.6 393.0 479.2 401.8 494.3 415.9 C 509.4 430.0 507.5 455.0 510.1 462.8"/><path className="river-shatt" d="M 510.1 462.8 C 512.6 464.6 521.3 469.3 525.3 473.9 C 529.3 478.5 530.0 485.1 533.8 490.7 C 537.5 496.3 541.2 501.8 547.8 507.4 C 554.4 513.0 569.0 521.4 573.2 524.2"/></svg></div></div>
-          <div className="standards-copy" data-reveal><p className="overline">04 / ميثاق التوثيق</p><h2>الحقيقة أولاً،<br/><em>والصورة بشاهدها.</em></h2><p>صور وآثار ومعلومات مختصرة، مع مصدر واضح لكل مادة.</p></div>
+          <div className="standards-copy" data-reveal><p className="overline">05 / ميثاق التوثيق</p><h2>الحقيقة أولاً،<br/><em>والصورة بشاهدها.</em></h2><p>صور وآثار ومعلومات مختصرة، مع مصدر واضح لكل مادة.</p></div>
         </section>
       </main>
 
