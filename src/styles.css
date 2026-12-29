@@ -19,3 +19,41 @@
 .era-content h3{font-weight:600;letter-spacing:0}
 .era-card[data-font="babylonian"] .era-content h3,.era-card[data-font="islamic"] .era-content h3{font-size:23px;letter-spacing:.1px}
 .era-card[data-font="modern"] .era-content h3,.era-card[data-font="contemporary"] .era-content h3{font-weight:600;letter-spacing:-.25px}
+
+
+/* Living color system: each historical era owns a distinct animated palette */
+:root{--life-a:#c7a66a;--life-b:#6d9e99}
+body{background:#101310}
+body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 18% 20%,rgba(82,126,109,.13),transparent 34%),radial-gradient(ellipse at 82% 72%,rgba(160,113,65,.12),transparent 38%);filter:blur(28px);animation:ambient-drift 22s ease-in-out infinite alternate}
+@keyframes ambient-drift{0%{transform:translate3d(-2%,1%,0) rotate(0deg);opacity:.65}50%{transform:translate3d(2%,-2%,0) rotate(5deg);opacity:1}100%{transform:translate3d(-1%,2%,0) rotate(-4deg);opacity:.72}}
+.hero{background:radial-gradient(ellipse at 73% 62%,color-mix(in srgb,var(--life-b) 35%,transparent),transparent 42%),linear-gradient(115deg,#0d110e 10%,#19221a 58%,#101611);background-size:160% 160%;animation:hero-color-flow 18s ease-in-out infinite alternate}
+@keyframes hero-color-flow{0%{background-position:0% 30%}100%{background-position:100% 70%}}
+.era-card{--era-a:#a6a18e;--era-b:#53645d;position:relative;isolation:isolate;border-inline-start:2px solid color-mix(in srgb,var(--era-a) 55%,transparent);padding-inline-start:14px;background:linear-gradient(100deg,color-mix(in srgb,var(--era-b) 12%,transparent),transparent 65%);transition:background .5s ease,border-color .5s ease,box-shadow .5s ease}
+.era-card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.14;background:linear-gradient(110deg,var(--era-a),transparent 42%,var(--era-b));background-size:220% 100%;animation:era-shimmer 12s ease-in-out infinite alternate;pointer-events:none}
+@keyframes era-shimmer{from{background-position:0% 50%;opacity:.08}to{background-position:100% 50%;opacity:.22}}
+.era-card:hover{background:linear-gradient(100deg,color-mix(in srgb,var(--era-b) 24%,transparent),color-mix(in srgb,var(--era-a) 7%,transparent));box-shadow:inset 4px 0 26px color-mix(in srgb,var(--era-a) 12%,transparent)}
+.era-card .era-number,.era-card .era-period,.era-card .era-arrow{color:var(--era-a);border-color:color-mix(in srgb,var(--era-a) 38%,transparent)}
+.era-card .era-content h3{color:color-mix(in srgb,var(--era-a) 70%,#f5f0e4);text-shadow:0 0 22px color-mix(in srgb,var(--era-a) 18%,transparent)}
+.era-card .era-category{border-color:color-mix(in srgb,var(--era-a) 34%,transparent);color:color-mix(in srgb,var(--era-a) 75%,#ddd)}
+.era-card[data-color="stone"]{--era-a:#c6b9a1;--era-b:#726b5b}
+.era-card[data-color="clay"]{--era-a:#d29a70;--era-b:#874f37}
+.era-card[data-color="lapis"]{--era-a:#73a9dc;--era-b:#263f78}
+.era-card[data-color="copper"]{--era-a:#d18b5b;--era-b:#804b32}
+.era-card[data-color="bronze"]{--era-a:#c4a36d;--era-b:#56654b}
+.era-card[data-color="royal"]{--era-a:#e0bd65;--era-b:#674d8c}
+.era-card[data-color="obsidian"]{--era-a:#a5b2b8;--era-b:#46566a}
+.era-card[data-color="marble"]{--era-a:#c9d4d4;--era-b:#627b86}
+.era-card[data-color="emerald"]{--era-a:#75c6a0;--era-b:#17634f}
+.era-card[data-color="manuscript"]{--era-a:#d8b875;--era-b:#39745d}
+.era-card[data-color="twilight"]{--era-a:#b39ad7;--era-b:#45416f}
+.era-card[data-color="turquoise"]{--era-a:#65c8c2;--era-b:#236b72}
+.era-card[data-color="regal"]{--era-a:#d8b76f;--era-b:#792e3c}
+.era-card[data-color="modern"]{--era-a:#a6bdc8;--era-b:#425e70}
+.era-card[data-color="future"]{--era-a:#8edbd2;--era-b:#4955a3}
+.features-section{background:linear-gradient(120deg,#171c17,#1b211d,#171b20);background-size:220% 220%;animation:feature-atmosphere 24s ease infinite alternate}
+@keyframes feature-atmosphere{from{background-position:0% 40%}to{background-position:100% 60%}}
+.feature-card{transition:transform .45s ease,border-color .45s ease,box-shadow .45s ease}
+.feature-card:hover{transform:translateY(-7px);border-color:rgba(199,166,106,.48);box-shadow:0 18px 45px rgba(0,0,0,.18)}
+.progress-track span{background:linear-gradient(90deg,#7aa9a1,#d8b875,#8c9bd0,#7aa9a1);background-size:250% 100%;animation:progress-spectrum 8s linear infinite}
+@keyframes progress-spectrum{to{background-position:250% 0}}
+@media(prefers-reduced-motion:reduce){body::before,.hero,.era-card::before,.features-section,.progress-track span{animation:none!important}}
