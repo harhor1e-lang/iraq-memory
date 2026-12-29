@@ -492,3 +492,13 @@ main,.topbar,.footer{position:relative;z-index:1}
 @media(max-width:850px){.atlas-sites-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.atlas-sites{padding-top:18px}.atlas-sites-heading{display:block}.atlas-sites-heading p{margin-top:5px}.atlas-sites-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.atlas-site{min-height:132px;padding:13px 12px;border-radius:15px}.atlas-site b{font-size:17px}.atlas-site small{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.atlas-site{transition:none}.atlas-site:hover{transform:none}}
+
+
+/* Geographic atlas markers: positioned on the Iraq map and linked to era records. */
+.intro-atlas-map{isolation:isolate}
+.atlas-map-pin{position:absolute;z-index:5;display:flex;align-items:center;gap:5px;transform:translate(-50%,-50%);padding:3px 6px 3px 4px;border:1px solid rgba(222,195,133,.55);border-radius:18px;background:rgba(12,23,20,.9);color:#f2e6ca;font-size:9px;line-height:1;white-space:nowrap;box-shadow:0 0 14px rgba(76,179,183,.2);backdrop-filter:blur(7px);transition:transform .2s,border-color .2s,box-shadow .2s}
+.atlas-map-pin>span{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#76d2c7;box-shadow:0 0 0 3px rgba(118,210,199,.16),0 0 10px #76d2c7}
+.atlas-map-pin b{font-size:9px;font-weight:600}
+.atlas-map-pin:hover,.atlas-map-pin:focus-visible{z-index:8;transform:translate(-50%,-50%) scale(1.12);border-color:#f0d39a;box-shadow:0 0 22px rgba(118,210,199,.4);outline:none}
+@media(max-width:700px){.atlas-map-pin{padding:3px 5px 3px 3px;font-size:8px}.atlas-map-pin b{font-size:8px}.atlas-map-pin>span{width:6px;height:6px;flex-basis:6px}}
+@media(prefers-reduced-motion:reduce){.atlas-map-pin{transition:none}}
