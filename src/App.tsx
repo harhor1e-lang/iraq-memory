@@ -37,9 +37,24 @@ function App() {
     return () => observer.disconnect()
   }, [])
 
-  const filteredEras = useMemo(() => eras.filter(era =>
-    [era.title, era.period, era.subtitle, era.description].join(' ').toLowerCase().includes(query.toLowerCase())
-  ), [query])
+  const filteredEras = useMemo(() => {
+    const normalize = (value: string) => value
+      .toLocaleLowerCase('ar')
+      .replace(/[\\u064B-\\u065F\\u0670\\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .trim()
+    const needle = normalize(query)
+    if (!needle) return eras
+    return eras.filter(era => {
+      const detail = eraDetails[era.id]
+      const searchable = [
+        era.title, era.period, era.subtitle, era.description, era.category,
+        era.image.caption, detail?.lead ?? '', detail?.legacy ?? '',
+        ...(detail?.highlights ?? []), ...(detail?.places ?? []),
+      ].join(' ')
+      return normalize(searchable).includes(needle)
+    })
+  }, [query])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -91,7 +106,7 @@ function App() {
 
       {searchOpen && <div className="search-panel">
         <div className="search-inner"><Search size={20}/><input autoFocus value={query} onChange={e => setQuery(e.target.value)} placeholder="ابحث عن حضارة أو مدينة أو حقبة..." /><button onClick={() => { setSearchOpen(false); setQuery('') }}><X/></button></div>
-        {query && <div className="search-results">{filteredEras.slice(0, 6).map(era => <button key={era.id} onClick={() => { setSelectedEra(era); setSearchOpen(false); goTo('timeline') }}><span>{era.period}</span><b>{era.title}</b><ArrowLeft size={15}/></button>)}{filteredEras.length === 0 && <p>لا توجد نتائج ضمن الفهرس الأولي.</p>}</div>}
+        {query.trim() && <div className="search-results" aria-live="polite"><p className="search-count">{filteredEras.length ? `عُثر على ${filteredEras.length} نتيجة في الذاكرة التاريخية` : 'لا توجد نتائج مطابقة. جرّب اسم مدينة أو حقبة أو أثر.'}</p>{filteredEras.map(era => <button key={era.id} onClick={() => { setSelectedEra(era); setSearchOpen(false); goTo('timeline') }}><span>{era.period}</span><b>{era.title}</b><small>{era.category}</small><ArrowLeft size={15}/></button>)}</div>}
       </div>}
 
       <main id="home">
