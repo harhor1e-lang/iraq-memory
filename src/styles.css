@@ -304,3 +304,26 @@ main,.topbar,.footer{position:relative;z-index:1}
  .museum-object-copy p{min-height:0}
 }
 @media(prefers-reduced-motion:reduce){.museum-object{transition:none}.hero-identity{animation:none}}
+
+/* Final responsive pass: keep all five card elements in their intended columns. */
+.era-card{grid-template-columns:clamp(86px,12vw,132px) 32px minmax(0,1fr) auto 38px;align-items:center}
+.era-content h4{display:block}
+.era-content p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.era-card-image{position:relative;display:grid;place-items:center;background:linear-gradient(145deg,rgba(198,169,111,.16),rgba(25,34,27,.95));}
+.era-card-image.image-unavailable::after{content:"الصورة غير متاحة حالياً";padding:10px;color:#c7b58d;font-size:10px;line-height:1.8;text-align:center}
+.era-modal-figure.image-unavailable{min-height:180px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(198,169,111,.13),rgba(25,34,27,.95))}
+.era-modal-figure.image-unavailable::after{content:"تعذّر تحميل الصورة من مصدرها الخارجي";padding:18px;color:#c7b58d;font-size:12px;text-align:center}
+@media(max-width:800px){
+ .era-card{grid-template-columns:76px 26px minmax(0,1fr) 32px;gap:10px}
+ .era-card .era-category{display:none}
+ .era-card-image{width:76px;height:88px}
+ .era-content h4{font-size:10px}
+ .era-content p{font-size:10px;-webkit-line-clamp:2}
+}
+@media(max-width:420px){
+ .era-card{grid-template-columns:64px 22px minmax(0,1fr) 28px;gap:8px;padding:9px}
+ .era-card-image{width:64px;height:76px}
+ .era-content h3{font-size:14px}
+ .era-content h4{font-size:9px}
+ .era-content p{font-size:9px}
+}
