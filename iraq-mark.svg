@@ -1,14 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d49b"/><stop offset=".48" stop-color="#bd8c46"/><stop offset="1" stop-color="#76502a"/></linearGradient><linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#70c7d1"/><stop offset="1" stop-color="#176b83"/></linearGradient><radialGradient id="b"><stop stop-color="#253c3d"/><stop offset="1" stop-color="#080e10"/></radialGradient></defs>
-<rect width="512" height="512" rx="110" fill="url(#b)"/>
-<circle cx="256" cy="244" r="190" fill="none" stroke="url(#g)" stroke-width="5" opacity=".85"/>
-<circle cx="256" cy="244" r="176" fill="none" stroke="#d9b77b" stroke-width="1.5" opacity=".35"/>
-<path d="M196 74 244 53 276 67 302 58 321 87 351 95 344 124 367 144 349 174 362 198 338 218 348 247 320 264 307 299 278 313 264 347 237 331 214 346 202 315 175 302 185 273 163 252 180 224 164 200 185 177 174 150 199 128Z" fill="#92713e" stroke="url(#g)" stroke-width="7" stroke-linejoin="round"/>
-<path d="M238 75 C219 116 267 132 238 168 S267 217 242 250 S276 296 254 330" fill="none" stroke="url(#r)" stroke-width="9" stroke-linecap="round"/>
-<path d="M238 75 C219 116 267 132 238 168 S267 217 242 250 S276 296 254 330" fill="none" stroke="#c5f5ed" stroke-width="2" opacity=".8"/>
-<path d="M99 323 147 280 168 299 184 280 204 310 186 342 163 350 143 379 113 371Z" fill="#815d36" stroke="url(#g)" stroke-width="4"/>
-<path d="M327 305 351 282 376 301 393 327 378 352 351 354Z" fill="#815d36" stroke="url(#g)" stroke-width="4"/>
-<text x="256" y="418" text-anchor="middle" font-family="Georgia,serif" font-size="76" font-weight="bold" letter-spacing="5" fill="url(#g)" stroke="#392714" stroke-width="1">IRAQ</text>
-<path d="M112 434 H400" stroke="url(#g)" stroke-width="3"/>
-<text x="256" y="470" text-anchor="middle" font-family="Arial,sans-serif" font-size="29" font-weight="bold" fill="#e8d3a9">ذاكرة الحضارة</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4dfb3"/><stop offset=".48" stop-color="#c29a58"/><stop offset="1" stop-color="#76532c"/></linearGradient>
+ <radialGradient id="night"><stop stop-color="#243a37"/><stop offset="1" stop-color="#0b1110"/></radialGradient>
+ <clipPath id="mapClip"><rect x="142" y="62" width="228" height="286" rx="14"/></clipPath>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#night)"/>
+<circle cx="256" cy="222" r="192" fill="none" stroke="url(#gold)" stroke-width="4"/>
+<circle cx="256" cy="222" r="178" fill="none" stroke="#d5b77e" stroke-width="1" opacity=".42"/>
+<g clip-path="url(#mapClip)">
+ <image xlink:href="/iraq-memory/iraq-provinces.svg" href="/iraq-memory/iraq-provinces.svg" x="132" y="51" width="248" height="306" preserveAspectRatio="xMidYMid meet"/>
+</g>
+<path d="M156 363 H356" stroke="url(#gold)" stroke-width="2" opacity=".8"/>
+<text x="256" y="420" text-anchor="middle" font-family="Georgia,serif" font-size="67" font-weight="bold" letter-spacing="5" fill="url(#gold)">IRAQ</text>
+<path d="M110 437 H402" stroke="url(#gold)" stroke-width="2"/>
+<text x="256" y="475" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="bold" fill="#ead7b2">ذاكرة الحضارة</text>
 </svg>
