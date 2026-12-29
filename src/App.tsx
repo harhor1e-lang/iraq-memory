@@ -96,7 +96,7 @@ function App() {
 
         <section className="timeline-section section-wrap" id="timeline">
           <div className="section-heading" data-reveal><div><p className="overline">02 / التسلسل التاريخي</p><h2>رحلة عبر <em>العصور</em></h2></div><p>محطات رئيسية من أقدم الشواهد إلى العراق المعاصر. التواريخ القديمة تقريبية حيث تختلف الدراسات.</p></div>
-          <div className="era-list">{eras.map((era, index) => <article className="era-card" key={era.id} data-font={era.fontTheme} data-reveal><div className="era-number">{String(index + 1).padStart(2, '0')}</div><div className="era-content"><span className="era-period">{era.period}</span><h3>{era.title}</h3><h4>{era.subtitle}</h4><p>{era.description}</p></div><span className="era-category">{era.category}</span><button className="era-arrow" aria-label={`عرض ${era.title}`} onClick={() => setQuery(era.title)}><ArrowLeft size={18}/></button></article>)}</div>
+          <div className="era-list">{eras.map((era, index) => <article className="era-card" key={era.id} data-font={era.fontTheme} data-color={era.colorTheme} data-reveal><div className="era-number">{String(index + 1).padStart(2, '0')}</div><div className="era-content"><span className="era-period">{era.period}</span><h3>{era.title}</h3><h4>{era.subtitle}</h4><p>{era.description}</p></div><span className="era-category">{era.category}</span><button className="era-arrow" aria-label={`عرض ${era.title}`} onClick={() => setQuery(era.title)}><ArrowLeft size={18}/></button></article>)}</div>
           <p className="editorial-note">هذا فهرس تأسيسي للعصور، وليس بديلاً عن المقالات التفصيلية والمراجع العلمية التي ستضاف ضمن مراحل التوثيق.</p>
         </section>
 
