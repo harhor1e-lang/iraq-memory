@@ -529,3 +529,21 @@ main,.topbar,.footer{position:relative;z-index:1}
 @keyframes site-fade{from{opacity:0}to{opacity:1}}@keyframes site-orbit{to{transform:rotate(360deg)}}
 @media(max-width:650px){.site-modal{display:block;max-height:90vh;border-radius:20px}.site-modal-art{min-height:185px;gap:10px;padding:16px}.site-modal-art>span{font-size:8px}.site-modal-orbit{width:105px;height:105px}.site-modal-orbit b{font-size:35px}.site-modal-content{padding:22px 19px}.site-modal-facts{gap:5px}.site-modal-facts div{gap:5px}.site-modal-facts b{font-size:10px}.site-modal-actions{flex-wrap:wrap}.site-modal-actions button{flex:1}}
 @media(prefers-reduced-motion:reduce){.site-modal-backdrop,.site-modal-art:before,.site-modal-art:after{animation:none}}
+
+
+/* Expanded historical chapters */
+.era-chapters{margin:26px 0 22px;padding:20px;border:1px solid rgba(204,177,122,.2);border-radius:18px;background:linear-gradient(145deg,rgba(27,54,52,.34),rgba(30,29,25,.28))}
+.era-chapters-heading{display:flex;flex-direction:column;gap:5px;margin-bottom:15px}
+.era-chapters-heading span{color:#78bcb3;font-size:10px;letter-spacing:.12em}
+.era-chapters-heading b{color:#e5d2a8;font-size:16px;font-weight:600}
+.era-chapters-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.era-chapter{display:flex;gap:12px;align-items:flex-start;min-width:0;padding:14px;border:1px solid rgba(213,194,151,.13);border-radius:13px;background:rgba(5,13,15,.27)}
+.era-chapter-number{flex:0 0 29px;display:grid;place-items:center;width:29px;height:29px;border:1px solid rgba(117,194,183,.35);border-radius:9px;color:#83c6bc;font-size:10px}
+.era-chapter h4{margin:1px 0 6px;color:#e5d3ad;font-size:13px;font-weight:600}
+.era-chapter p{margin:0;color:#b8c2b8;font-size:11px;line-height:2}
+.era-sources{margin:18px 0 10px;padding:14px 16px;border-right:2px solid rgba(117,194,183,.65);background:rgba(91,153,143,.07)}
+.era-sources>b{display:block;margin-bottom:10px;color:#d8c69f;font-size:12px}
+.era-sources>div{display:flex;flex-wrap:wrap;gap:8px}
+.era-sources a{display:inline-flex;padding:7px 10px;border:1px solid rgba(117,194,183,.22);border-radius:9px;color:#a8d4cc;text-decoration:none;font-size:10px;line-height:1.7}
+.era-sources a:hover{background:rgba(117,194,183,.12);border-color:rgba(117,194,183,.5)}
+@media(max-width:650px){.era-chapters{padding:14px;margin:20px 0}.era-chapters-grid{grid-template-columns:1fr}.era-chapter{padding:12px}.era-chapter p{font-size:11px}}
