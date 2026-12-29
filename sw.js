@@ -1,4 +1,4 @@
-const CACHE_NAME = 'iraq-memory-v1';
+const CACHE_NAME = 'iraq-memory-v2';
 const BASE = '/iraq-memory/';
 const CORE = [BASE, BASE + 'index.html', BASE + 'iraq-mark.svg', BASE + 'manifest.webmanifest'];
 self.addEventListener('install', event => {
@@ -10,11 +10,17 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
-  event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {
-    if (response.ok && request.url.startsWith(self.location.origin + BASE)) {
-      const copy = response.clone();
-      caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-    }
+  const url = new URL(request.url);
+  if (request.mode === 'navigate' || url.pathname === BASE || url.pathname === BASE + 'index.html') {
+    event.respondWith(fetch(request).then(response => {
+      if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put(BASE + 'index.html', response.clone()));
+      return response;
+    }).catch(() => caches.match(BASE + 'index.html')));
+    return;
+  }
+  if (!url.pathname.startsWith(BASE)) return;
+  event.respondWith(fetch(request).then(response => {
+    if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));
     return response;
-  }).catch(() => caches.match(BASE + 'index.html'))));
+  }).catch(() => caches.match(request).then(cached => cached || caches.match(BASE + 'index.html'))));
 });
