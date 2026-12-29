@@ -109,3 +109,9 @@ main,.topbar,.footer{position:relative;z-index:1}
  .era-content h3{font-size:17px}
  .standards-copy ul{display:none}
 }
+
+
+/* The two headstreams remain distinct; only the shared Shatt al-Arab joins them */
+.brand-emblem .river-shatt,.map-emblem .river-shatt{fill:none;stroke:#78c9d1;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #50b8c8)}
+.map-emblem .river-euphrates,.map-emblem .river-tigris{stroke-width:6;opacity:.98}
+.map-emblem .river-shatt{stroke-width:6}
