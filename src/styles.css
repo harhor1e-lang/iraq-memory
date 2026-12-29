@@ -473,3 +473,22 @@ main,.topbar,.footer{position:relative;z-index:1}
 .era-modal-navigation button:disabled{opacity:.3;cursor:not-allowed}
 @media(max-width:420px){.era-modal-navigation button{gap:5px;padding:8px;font-size:11px}.era-modal-navigation{gap:6px}}
 @media(prefers-reduced-motion:reduce){.era-modal-navigation button{transition:none}.era-modal-navigation button:hover:not(:disabled){transform:none}}
+
+
+/* Interactive archaeological stops connected to their historical era records. */
+.atlas-sites{position:relative;margin:20px 0 12px;padding:22px 0 4px;border-top:1px solid rgba(195,166,111,.18)}
+.atlas-sites-heading{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:15px}
+.atlas-sites-heading>span{color:#d7bd89;font-size:14px;font-weight:600}
+.atlas-sites-heading p{margin:0;color:#929d91;font-size:11px;line-height:1.8}
+.atlas-sites-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.atlas-site{position:relative;display:flex;min-width:0;min-height:138px;flex-direction:column;align-items:flex-start;gap:7px;padding:15px 15px 13px;border:1px solid rgba(195,166,111,.2);border-radius:17px;background:linear-gradient(145deg,rgba(195,166,111,.09),rgba(16,25,20,.72));color:#eee5d2;text-align:right;cursor:pointer;overflow:hidden;transition:transform .3s,border-color .3s,background .3s,box-shadow .3s}
+.atlas-site:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(transparent,#6bb8b5,transparent);opacity:.45}
+.atlas-site:hover{transform:translateY(-4px);border-color:rgba(111,190,185,.55);background:linear-gradient(145deg,rgba(74,145,143,.15),rgba(16,25,20,.88));box-shadow:0 14px 30px rgba(0,0,0,.2)}
+.atlas-site-region{color:#72c0bd;font-size:9px;letter-spacing:.3px}
+.atlas-site b{font-size:18px;font-weight:600}
+.atlas-site small{color:#a6afa3;font-size:10px;line-height:1.8}
+.atlas-site i{margin-top:auto;color:#d4bd8d;font-size:9px;font-style:normal}
+.atlas-site:focus-visible{outline:2px solid #e4c98f;outline-offset:3px}
+@media(max-width:850px){.atlas-sites-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.atlas-sites{padding-top:18px}.atlas-sites-heading{display:block}.atlas-sites-heading p{margin-top:5px}.atlas-sites-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.atlas-site{min-height:132px;padding:13px 12px;border-radius:15px}.atlas-site b{font-size:17px}.atlas-site small{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.atlas-site{transition:none}.atlas-site:hover{transform:none}}
