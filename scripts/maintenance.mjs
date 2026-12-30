@@ -74,4 +74,4 @@ await mkdir('maintenance', { recursive: true });
 await writeFile('public/maintenance-status.json', JSON.stringify(status, null, 2) + '\n');
 await writeFile(marker, status.checkedAt + '\n');
 console.log(JSON.stringify(status.summary, null, 2));
-if (broken.length) console.log('Unavailable external resources are safely covered by the site's local image fallback where applicable.');
+if (broken.length) console.log("Some external resources are unavailable; missing photographs are shown as unavailable rather than replaced with invented imagery.");
