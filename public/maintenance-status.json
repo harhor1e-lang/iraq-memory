@@ -1,41 +1,40 @@
 {
-  "checkedAt": "2026-12-30T05:38:13.472Z",
+  "checkedAt": "2026-12-30T05:40:08.620Z",
   "intervalHours": 48,
   "summary": {
     "images": {
       "checked": 30,
-      "healthy": 27,
-      "broken": 3
+      "healthy": 28,
+      "broken": 0,
+      "deferred": 2
     },
     "sources": {
       "checked": 15,
       "healthy": 15,
-      "broken": 0
+      "broken": 0,
+      "deferred": 0
     },
     "models": {
       "checked": 10,
       "healthy": 10,
-      "broken": 0
+      "broken": 0,
+      "deferred": 0
     }
   },
-  "broken": [
-    {
-      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Baghdad_1917.jpg?width=1200",
-      "ok": false,
-      "status": 429,
-      "contentType": "text/html; charset=utf-8",
-      "finalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Baghdad_1917.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
-    },
+  "broken": [],
+  "deferred": [
     {
       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Faisal_I_in_the_Iraqi_Parliament%2C_1932.jpg?width=1200",
-      "ok": false,
+      "ok": null,
+      "deferred": true,
       "status": 429,
       "contentType": "text/html; charset=utf-8",
       "finalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Faisal_I_in_the_Iraqi_Parliament%2C_1932.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
     },
     {
       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/14_July_Revolution.jpg?width=1200",
-      "ok": false,
+      "ok": null,
+      "deferred": true,
       "status": 429,
       "contentType": "text/html; charset=utf-8",
       "finalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/14_July_Revolution.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
