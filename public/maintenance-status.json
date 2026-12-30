@@ -1,16 +1,16 @@
 {
-  "checkedAt": "2026-12-30T05:36:56.869Z",
+  "checkedAt": "2026-12-30T05:38:13.472Z",
   "intervalHours": 48,
   "summary": {
     "images": {
       "checked": 30,
-      "healthy": 23,
-      "broken": 7
+      "healthy": 27,
+      "broken": 3
     },
     "sources": {
       "checked": 15,
-      "healthy": 13,
-      "broken": 2
+      "healthy": 15,
+      "broken": 0
     },
     "models": {
       "checked": 10,
@@ -20,25 +20,11 @@
   },
   "broken": [
     {
-      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Seleucia_on_the_Tigris_coin.jpg?width=1200",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Baghdad_1917.jpg?width=1200",
       "ok": false,
-      "status": 404,
-      "contentType": "text/html; charset=UTF-8",
-      "finalUrl": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Seleucia_on_the_Tigris_coin.jpg&width=1200"
-    },
-    {
-      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Great_Mosque_of_Kufa.jpg?width=1200",
-      "ok": false,
-      "status": 404,
-      "contentType": "text/html; charset=UTF-8",
-      "finalUrl": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Great_Mosque_of_Kufa.jpg&width=1200"
-    },
-    {
-      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mustansiriya_Madrasah_Baghdad.jpg?width=1200",
-      "ok": false,
-      "status": 404,
-      "contentType": "text/html; charset=UTF-8",
-      "finalUrl": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Mustansiriya_Madrasah_Baghdad.jpg&width=1200"
+      "status": 429,
+      "contentType": "text/html; charset=utf-8",
+      "finalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Baghdad_1917.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
     },
     {
       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Faisal_I_in_the_Iraqi_Parliament%2C_1932.jpg?width=1200",
@@ -48,39 +34,11 @@
       "finalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Faisal_I_in_the_Iraqi_Parliament%2C_1932.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
     },
     {
-      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Baghdad_16th_century_miniature.jpg?width=1200",
-      "ok": false,
-      "status": 404,
-      "contentType": "text/html; charset=UTF-8",
-      "finalUrl": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Baghdad_16th_century_miniature.jpg&width=1200"
-    },
-    {
-      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Baghdad_1258_siege_miniature.jpg?width=1200",
-      "ok": false,
-      "status": 404,
-      "contentType": "text/html; charset=UTF-8",
-      "finalUrl": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Baghdad_1258_siege_miniature.jpg&width=1200"
-    },
-    {
       "url": "https://commons.wikimedia.org/wiki/Special:FilePath/14_July_Revolution.jpg?width=1200",
       "ok": false,
       "status": 429,
       "contentType": "text/html; charset=utf-8",
       "finalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/14_July_Revolution.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
-    },
-    {
-      "url": "https://commons.wikimedia.org/wiki/Category:Mustansiriya_Madrasa",
-      "ok": false,
-      "status": 404,
-      "contentType": "text/html; charset=UTF-8",
-      "finalUrl": "https://commons.wikimedia.org/wiki/Category:Mustansiriya_Madrasa"
-    },
-    {
-      "url": "https://commons.wikimedia.org/wiki/Category:Historical_maps_of_Baghdad",
-      "ok": false,
-      "status": 404,
-      "contentType": "text/html; charset=UTF-8",
-      "finalUrl": "https://commons.wikimedia.org/wiki/Category:Historical_maps_of_Baghdad"
     }
   ]
 }
