@@ -43,6 +43,9 @@ async function check(url, kind) {
         await new Promise(resolve => setTimeout(resolve, 1200 * (attempt + 1)));
         continue;
       }
+      if (response.status === 429 || response.status === 503) {
+        return { url, ok: null, deferred: true, status: response.status, contentType: type, finalUrl: response.url };
+      }
       return { url, ok: okStatus && okType, status: response.status, contentType: type, finalUrl: response.url };
     } catch (error) {
       lastError = error;
@@ -69,20 +72,24 @@ const [imageResults, sourceResults, modelResults] = await Promise.all([
   pool(sources, 'source', 3),
   pool(models, 'model', 3)
 ]);
-const broken = [...imageResults, ...sourceResults, ...modelResults].filter(item => !item.ok);
+const allResults = [...imageResults, ...sourceResults, ...modelResults];
+const broken = allResults.filter(item => item.ok === false);
+const deferred = allResults.filter(item => item.deferred);
 const status = {
   checkedAt: new Date(now).toISOString(),
   intervalHours: HOURS,
   summary: {
-    images: { checked: imageResults.length, healthy: imageResults.length - imageResults.filter(x => !x.ok).length, broken: imageResults.filter(x => !x.ok).length },
-    sources: { checked: sourceResults.length, healthy: sourceResults.length - sourceResults.filter(x => !x.ok).length, broken: sourceResults.filter(x => !x.ok).length },
-    models: { checked: modelResults.length, healthy: modelResults.length - modelResults.filter(x => !x.ok).length, broken: modelResults.filter(x => !x.ok).length }
+    images: { checked: imageResults.length, healthy: imageResults.filter(x => x.ok === true).length, broken: imageResults.filter(x => x.ok === false).length, deferred: imageResults.filter(x => x.deferred).length },
+    sources: { checked: sourceResults.length, healthy: sourceResults.filter(x => x.ok === true).length, broken: sourceResults.filter(x => x.ok === false).length, deferred: sourceResults.filter(x => x.deferred).length },
+    models: { checked: modelResults.length, healthy: modelResults.filter(x => x.ok === true).length, broken: modelResults.filter(x => x.ok === false).length, deferred: modelResults.filter(x => x.deferred).length }
   },
-  broken
+  broken,
+  deferred
 };
 await mkdir('public', { recursive: true });
 await mkdir('maintenance', { recursive: true });
 await writeFile('public/maintenance-status.json', JSON.stringify(status, null, 2) + '\n');
 await writeFile(marker, status.checkedAt + '\n');
 console.log(JSON.stringify(status.summary, null, 2));
-if (broken.length) console.log("Some external resources are unavailable; missing photographs are shown as unavailable rather than replaced with invented imagery.");
+if (broken.length) console.log("Some external resources returned confirmed failures; missing photographs are shown as unavailable rather than replaced with invented imagery.");
+if (deferred.length) console.log("Some resources were rate-limited (HTTP 429/503) and are deferred, not classified as broken.");
