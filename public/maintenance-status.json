@@ -1,18 +1,22 @@
 {
-  "checkedAt": "2026-12-30T05:40:08.620Z",
+  "checkedAt": "2026-12-30T05:59:54.579Z",
   "intervalHours": 48,
+  "inventory": {
+    "atlasSites": 25,
+    "museumModels": 10
+  },
   "summary": {
     "images": {
-      "checked": 30,
-      "healthy": 28,
+      "checked": 38,
+      "healthy": 26,
       "broken": 0,
-      "deferred": 2
+      "deferred": 12
     },
     "sources": {
-      "checked": 15,
-      "healthy": 15,
+      "checked": 38,
+      "healthy": 33,
       "broken": 0,
-      "deferred": 0
+      "deferred": 5
     },
     "models": {
       "checked": 10,
@@ -24,20 +28,140 @@
   "broken": [],
   "deferred": [
     {
-      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Faisal_I_in_the_Iraqi_Parliament%2C_1932.jpg?width=1200",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Foundations_al_Ishtar_Gate_%2830281149920%29.jpg?width=1200",
       "ok": null,
       "deferred": true,
       "status": 429,
       "contentType": "text/html; charset=utf-8",
-      "finalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Faisal_I_in_the_Iraqi_Parliament%2C_1932.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+      "finalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Foundations_al_Ishtar_Gate_%2830281149920%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
     },
     {
-      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/14_July_Revolution.jpg?width=1200",
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kingdom_of_Lagash_%2830658120300%29.jpg?width=1400",
       "ok": null,
       "deferred": true,
       "status": 429,
       "contentType": "text/html; charset=utf-8",
-      "finalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/14_July_Revolution.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+      "finalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Kingdom_of_Lagash_%2830658120300%29.jpg?width=1400"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Uruk_Old_gates.jpg?width=1400",
+      "ok": null,
+      "deferred": true,
+      "status": 429,
+      "contentType": "text/html; charset=utf-8",
+      "finalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Uruk_Old_gates.jpg/1920px-Uruk_Old_gates.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ziggurat_of_Ur_Site_in_Nasiriyah_16.jpg?width=1600",
+      "ok": null,
+      "deferred": true,
+      "status": 429,
+      "contentType": "text/html; charset=utf-8",
+      "finalUrl": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Ziggurat_of_Ur_Site_in_Nasiriyah_16.jpg&width=1600"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/World%27s_First_City_%2830281054433%29.jpg?width=1200",
+      "ok": null,
+      "deferred": true,
+      "status": 429,
+      "contentType": "text/html; charset=utf-8",
+      "finalUrl": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/World%27s_First_City_(30281054433).jpg&width=1200"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Archaeological_Erbil_Citadel_wall_archaeological.jpg?width=1200",
+      "ok": null,
+      "deferred": true,
+      "status": 429,
+      "contentType": "text/html; charset=utf-8",
+      "finalUrl": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Archaeological_Erbil_Citadel_wall_archaeological.jpg&width=1200"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hadba_Minaret_al-Nuri_Mosque_Mosul.jpg?width=1200",
+      "ok": null,
+      "deferred": true,
+      "status": 429,
+      "contentType": "text/html; charset=utf-8",
+      "finalUrl": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Hadba_Minaret_al-Nuri_Mosque_Mosul.jpg&width=1200"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D8%A9_%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%86%D8%B5%D8%B1%D9%8A%D8%A9_%D9%81%D9%8A_%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF.jpg?width=1400",
+      "ok": null,
+      "deferred": true,
+      "status": 429,
+      "contentType": "text/html; charset=utf-8",
+      "finalUrl": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D8%A9_%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%86%D8%B5%D8%B1%D9%8A%D8%A9_%D9%81%D9%8A_%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF.jpg&width=1400"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Basra_Shanashels_%2830375715864%29.jpg?width=1200",
+      "ok": null,
+      "deferred": true,
+      "status": 429,
+      "contentType": "text/html; charset=utf-8",
+      "finalUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Basra_Shanashels_%2830375715864%29.jpg?width=1200"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Shrine_of_Imam_Ali_Najaf_August_2023.jpg?width=1400",
+      "ok": null,
+      "deferred": true,
+      "status": 429,
+      "contentType": "text/html; charset=utf-8",
+      "finalUrl": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Shrine_of_Imam_Ali_Najaf_August_2023.jpg&width=1400"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Imam_Husayn_Shrine_%28karbala%29.jpg?width=1400",
+      "ok": null,
+      "deferred": true,
+      "status": 429,
+      "contentType": "text/html; charset=utf-8",
+      "finalUrl": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Imam_Husayn_Shrine_(karbala).jpg&width=1400"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kirkuk_Citadel%2C_Kirkuk%2C_Iraq.jpg?width=1400",
+      "ok": null,
+      "deferred": true,
+      "status": 429,
+      "contentType": "text/html; charset=utf-8",
+      "finalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Kirkuk_Citadel%2C_Kirkuk%2C_Iraq.jpg/1920px-Kirkuk_Citadel%2C_Kirkuk%2C_Iraq.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:World%27s_First_City_(30281054433).jpg",
+      "ok": null,
+      "deferred": true,
+      "status": 429,
+      "contentType": "text/html; charset=utf-8",
+      "finalUrl": "https://commons.wikimedia.org/wiki/File:World%27s_First_City_(30281054433).jpg"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Archaeological_Erbil_Citadel_wall_archaeological.jpg",
+      "ok": null,
+      "deferred": true,
+      "status": 429,
+      "contentType": "text/html; charset=utf-8",
+      "finalUrl": "https://commons.wikimedia.org/wiki/File:Archaeological_Erbil_Citadel_wall_archaeological.jpg"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D8%A9_%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%86%D8%B5%D8%B1%D9%8A%D8%A9_%D9%81%D9%8A_%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF.jpg",
+      "ok": null,
+      "deferred": true,
+      "status": 429,
+      "contentType": "text/html; charset=utf-8",
+      "finalUrl": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D8%A9_%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%86%D8%B5%D8%B1%D9%8A%D8%A9_%D9%81%D9%8A_%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF.jpg"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Basra_Shanashels_(30375715864).jpg",
+      "ok": null,
+      "deferred": true,
+      "status": 429,
+      "contentType": "text/html; charset=utf-8",
+      "finalUrl": "https://commons.wikimedia.org/wiki/File:Basra_Shanashels_(30375715864).jpg"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Kirkuk_Citadel,_Kirkuk,_Iraq.jpg",
+      "ok": null,
+      "deferred": true,
+      "status": 429,
+      "contentType": "text/html; charset=utf-8",
+      "finalUrl": "https://commons.wikimedia.org/wiki/File:Kirkuk_Citadel,_Kirkuk,_Iraq.jpg"
     }
   ]
 }
