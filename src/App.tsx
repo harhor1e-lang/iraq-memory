@@ -151,12 +151,12 @@ function App() {
     { name: 'أربيل', region: 'أربيل', eraId: 'assyria', note: 'أربلا الآشورية وقلعتها ذات طبقات الاستيطان المتعاقبة', x: 57, y: 23, image: { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Archaeological_Erbil_Citadel_wall_archaeological.jpg?width=1200', caption: 'السور الأثري لقلعة أربيل', credit: 'JEHAN SHERKO', license: 'CC BY-SA 4.0', source: 'https://commons.wikimedia.org/wiki/File:Archaeological_Erbil_Citadel_wall_archaeological.jpg' } }, 
     { name: 'الموصل', region: 'نينوى', eraId: 'abbasid', note: 'مدينة التجارة والتنوع الثقافي ومدرسة الموصل المعمارية', x: 39, y: 31 },
     { name: 'بغداد', region: 'بغداد', eraId: 'abbasid', note: 'العاصمة العباسية وحاضرة العلم والترجمة', x: 51, y: 61 },
-    { name: 'البصرة', region: 'البصرة', eraId: 'early-islam', note: 'حاضرة الخليج والتجارة واللغة والعلوم', x: 73, y: 94 },
-    { name: 'الكوفة', region: 'النجف', eraId: 'early-islam', note: 'مدينة الأمصار ومركز الفقه واللغة', x: 54, y: 76 },
+    { name: 'البصرة', region: 'البصرة', eraId: 'early-islam', note: 'حاضرة الخليج والتجارة واللغة والعلوم', x: 73, y: 94, image: { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Basra_Shanashels_%2830375715864%29.jpg?width=1200', caption: 'بيوت الشناشيل التراثية على قناة في البصرة القديمة', credit: 'David Stanley', license: 'CC BY 2.0', source: 'https://commons.wikimedia.org/wiki/File:Basra_Shanashels_(30375715864).jpg' } },
+    { name: 'الكوفة', region: 'النجف', eraId: 'early-islam', note: 'مدينة الأمصار ومركز الفقه واللغة', x: 54, y: 76, image: { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Grand_mosque_of_Kufa.jpg?width=1200', caption: 'المسجد الكبير في الكوفة، من أبرز معالم المدينة التاريخية', credit: 'Narjes Ahmed', license: 'CC BY-SA 4.0', source: 'https://commons.wikimedia.org/wiki/File:Grand_mosque_of_Kufa.jpg' } },
     { name: 'النجف', region: 'النجف', eraId: 'early-islam', note: 'مدينة العلم ووادي السلام', x: 49, y: 79 },
     { name: 'كربلاء', region: 'كربلاء', eraId: 'early-islam', note: 'مدينة الطف والعتبتين المقدستين', x: 46, y: 70 },
-    { name: 'واسط', region: 'واسط', eraId: 'early-islam', note: 'مدينة إدارية مبكرة على ضفاف دجلة', x: 62, y: 70 },
-    { name: 'كركوك', region: 'كركوك', eraId: 'assyria', note: 'قلعة تاريخية فوق طبقات المدينة القديمة', x: 60, y: 37 },
+    { name: 'واسط', region: 'واسط', eraId: 'early-islam', note: 'مدينة إدارية مبكرة على ضفاف دجلة', x: 62, y: 70, image: { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/%D8%A3%D8%AB%D8%A7%D8%B1_%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D9%88%D8%A7%D8%B3%D8%B7.jpg?width=1000', caption: 'آثار مدينة واسط التاريخية في العراق', credit: 'AHMED JWAD', license: 'CC0 1.0', source: 'https://commons.wikimedia.org/wiki/File:%D8%A3%D8%AB%D8%A7%D8%B1_%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D9%88%D8%A7%D8%B3%D8%B7.jpg' } },
+    { name: 'كركوك', region: 'كركوك', eraId: 'assyria', note: 'قلعة تاريخية فوق طبقات المدينة القديمة', x: 60, y: 37, image: { url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kirkuk_Citadel%2C_Kirkuk%2C_Iraq.jpg?width=1400', caption: 'قلعة كركوك التاريخية في قلب المدينة', credit: 'Enasiqph', license: 'CC BY-SA 4.0', source: 'https://commons.wikimedia.org/wiki/File:Kirkuk_Citadel,_Kirkuk,_Iraq.jpg' } },
     { name: 'العمارة', region: 'ميسان', eraId: 'contemporary', note: 'مدينة جنوبية ارتبطت بالأنهار والأهوار', x: 70, y: 83 },
   ]
 
