@@ -17,8 +17,13 @@ if (forceAudit) console.log('Running a forced audit after maintenance code chang
 
 const history = await readFile('src/data/history.ts', 'utf8');
 const app = await readFile('src/App.tsx', 'utf8');
-const imageUrls = [...history.matchAll(/image:\s*\{\s*["']?url["']?\s*:\s*["']([^"']+)["']/g)].map(m => m[1]);
-const sourceUrls = [...history.matchAll(/source:\s*["'](https?:\/\/[^"']+)["']/g)].map(m => m[1]);
+// Scan both the timeline data and atlas component: site-specific photographs live in App.tsx.
+const imagePattern = /url:\s*["'](https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\/[^"']+)["']/g;
+const imageUrls = [...history.matchAll(imagePattern), ...app.matchAll(imagePattern)].map(m => m[1]);
+const sourceUrls = [...history.matchAll(/source:\s*["'](https?:\/\/[^"']+)["']/g), ...app.matchAll(/source:\s*["'](https?:\/\/[^"']+)["']/g)].map(m => m[1]);
+const atlasSiteCount = (app.match(/name:\s*['"][^'"]+['"],\s*region:/g) || []).length;
+const museumModelCount = (app.match(/sketchfab\.com\/models\/[a-f0-9]{32}\/embed/g) || []).length;
+if (!atlasSiteCount || !museumModelCount) throw new Error("Atlas or 3D museum inventory could not be detected.");
 const modelUrls = [...app.matchAll(/https:\/\/sketchfab\.com\/models\/[^"'\s]+/g)].map(m => m[0]);
 const unique = (items) => [...new Set(items)];
 const images = unique(imageUrls);
@@ -78,6 +83,7 @@ const deferred = allResults.filter(item => item.deferred);
 const status = {
   checkedAt: new Date(now).toISOString(),
   intervalHours: HOURS,
+  inventory: { atlasSites: atlasSiteCount, museumModels: museumModelCount },
   summary: {
     images: { checked: imageResults.length, healthy: imageResults.filter(x => x.ok === true).length, broken: imageResults.filter(x => x.ok === false).length, deferred: imageResults.filter(x => x.deferred).length },
     sources: { checked: sourceResults.length, healthy: sourceResults.filter(x => x.ok === true).length, broken: sourceResults.filter(x => x.ok === false).length, deferred: sourceResults.filter(x => x.deferred).length },
